@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Account Settings | Horizon</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "background": "#f7f9fb",
+                    "tertiary-fixed-dim": "#ffb3ad",
+                    "outline": "#727785",
+                    "on-tertiary-fixed-variant": "#930013",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#e6e8ea",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-background": "#191c1e",
+                    "surface-tint": "#005ac2",
+                    "outline-variant": "#c1c6d6",
+                    "tertiary-container": "#dd3739",
+                    "inverse-primary": "#adc6ff",
+                    "on-tertiary-fixed": "#410004",
+                    "surface-variant": "#e0e3e5",
+                    "on-surface-variant": "#414754",
+                    "inverse-surface": "#2d3133",
+                    "secondary-container": "#fd761a",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#ffffff",
+                    "surface-container-highest": "#e0e3e5",
+                    "primary-fixed-dim": "#adc6ff",
+                    "surface-container": "#eceef0",
+                    "primary-fixed": "#d8e2ff",
+                    "on-tertiary-container": "#150001",
+                    "secondary": "#9d4300",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed": "#ffdbca",
+                    "tertiary": "#b91a24",
+                    "on-secondary-fixed-variant": "#783200",
+                    "on-secondary-fixed": "#341100",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#191c1e",
+                    "tertiary-fixed": "#ffdad7",
+                    "surface-container-low": "#f2f4f6",
+                    "surface-bright": "#f7f9fb",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#d8dadc",
+                    "on-primary-fixed-variant": "#004395",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed": "#001a42",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#ffb690",
+                    "primary-container": "#2573e6",
+                    "on-secondary-container": "#5c2400",
+                    "surface": "#f7f9fb",
+                    "primary": "#005ac2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .brand-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 w-full flex justify-between items-center px-6 py-3 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl z-50 shadow-sm dark:shadow-none font-['Plus_Jakarta_Sans'] font-semibold">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Horizon</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-colors" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-colors" href="#">Calendar</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-colors" href="#">Messages</a>
+<a class="text-blue-700 dark:text-blue-300 font-bold border-b-2 border-blue-600" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant">inbox</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high">
+<img alt="Administrator profile" class="w-full h-full object-cover" data-alt="Administrator profile headshot, professional male with a friendly expression, soft studio lighting, clean background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApmTa6D4fqlZk90-I0LydV81QzZUfwt7sFU7TxFHAKfHaQX_pMpz3ILFUTxkC31ILQZEMNU2ezfHD_obU-VKBKLflQaoBIz1NK23Tl2Gb2g_Ho4wfGDUANQoiP8lyQj4_Dk4evF1lawoTOd8HSgBP9H98KmJkByZ1Xjlz-54YfnVvXNiPHSstK1n0-YnmhBa0FrA6EUNHVr8glYkfY__vf3FhJmZV26h5eD9-9O4BTkiWZbFy7SklTZHhmd9woLFUd_myh_YoDPg"/>
+</div>
+</div>
+</header>
+<div class="flex pt-16 min-h-screen">
+<!-- SideNavBar Shell -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-64px)] w-64 fixed left-0 top-16 bg-slate-50 dark:bg-slate-950 p-4 space-y-2 font-['Plus_Jakarta_Sans'] font-medium text-sm">
+<div class="mb-6 px-2">
+<p class="text-xs uppercase tracking-widest text-on-surface-variant opacity-60">General</p>
+</div>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">calendar_month</span> Calendar
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">mail</span> Messages
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">insights</span> Analytics
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-300 rounded-lg shadow-sm font-bold" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+            </a>
+<div class="mt-auto pt-6 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">help_outline</span> Help
+                </a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span> Sign Out
+                </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 p-6 md:p-12 max-w-7xl mx-auto w-full">
+<header class="mb-10">
+<h1 class="text-4xl font-extrabold text-on-surface tracking-tight mb-2">Account Settings</h1>
+<p class="text-on-surface-variant">Manage your Cognitive Gallery experience and security preferences.</p>
+</header>
+<!-- Bento Layout for Settings -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Section: Personal Information (Bento Main) -->
+<section class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-8 shadow-[0_12px_32px_-4px_rgba(25,28,30,0.06)] relative overflow-hidden">
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-3xl">person</span>
+<h2 class="text-xl font-bold text-on-surface">Personal Information</h2>
+</div>
+<button class="text-sm font-bold text-primary hover:text-primary-container transition-colors">Edit Profile</button>
+</div>
+<div class="flex flex-col md:flex-row items-center gap-10">
+<div class="relative group">
+<div class="w-32 h-32 rounded-2xl overflow-hidden shadow-lg">
+<img alt="Administrator profile" class="w-full h-full object-cover" data-alt="Close-up portrait of a professional man with a slight smile, high-end photography, soft lighting, neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv4qadQLxtjgmOZLl-KyXb6zK-hGitE7PM5SwLfmHsmA0tzisEZeypkxHP_2WY4dzZ0dnP82rqcc6DzDhsGgQNc0gwSnkVYtoMZaZlb7VnH-IrRvf7ZXAbYDWINxZzLhdOp-aIbDvgkUKGlK8gXQ6QBdmbKqjVCh_KWDupszasWzTlv_ky5qwhHQh33OWLDSSedjfcuAFXG2RY3aRto2tn_8Xg0jfYf67B-tZmAxb_8O70Q5sFT7ixavQ2kxT2Z7FnDl2S2ZWWLw"/>
+</div>
+<button class="absolute -bottom-2 -right-2 bg-primary text-white p-2 rounded-lg shadow-md hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-sm">photo_camera</span>
+</button>
+</div>
+<div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+<div class="space-y-1">
+<label class="text-xs font-bold text-on-surface-variant/60 uppercase">Full Name</label>
+<p class="text-on-surface font-medium border-b border-outline-variant/30 pb-2">Achraf Ben Amar</p>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-bold text-on-surface-variant/60 uppercase">Email Address</label>
+<p class="text-on-surface font-medium border-b border-outline-variant/30 pb-2">achraf@horizon.edu</p>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-bold text-on-surface-variant/60 uppercase">Role</label>
+<p class="text-on-surface font-medium border-b border-outline-variant/30 pb-2">Senior Administrator</p>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-bold text-on-surface-variant/60 uppercase">Organization</label>
+<p class="text-on-surface font-medium border-b border-outline-variant/30 pb-2">Global Insight Academy</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Subscription/Plan (Bento Accent) -->
+<section class="lg:col-span-4 bg-primary text-white rounded-xl p-8 shadow-lg relative overflow-hidden flex flex-col justify-between" style="background: linear-gradient(135deg, #005ac2 0%, #2573e6 100%);">
+<div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 blur-2xl"></div>
+<div>
+<span class="inline-block px-3 py-1 bg-white/20 rounded-full text-[10px] font-bold uppercase tracking-wider mb-4">Current Plan</span>
+<h2 class="text-3xl font-black mb-2">Enterprise</h2>
+<p class="text-white/80 text-sm mb-6">Access to full Cognitive Gallery suite and advanced predictive analytics.</p>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-end border-b border-white/20 pb-4">
+<span class="text-sm">Monthly billing</span>
+<span class="text-2xl font-bold">$149<span class="text-sm font-normal">/mo</span></span>
+</div>
+<button class="w-full py-3 bg-white text-primary font-bold rounded-lg hover:bg-white/90 transition-colors">Upgrade Plan</button>
+</div>
+</section>
+<!-- Section: Security -->
+<section class="lg:col-span-6 bg-surface-container-low rounded-xl p-8">
+<div class="flex items-center gap-4 mb-8">
+<span class="material-symbols-outlined text-secondary text-2xl">shield_person</span>
+<h2 class="text-xl font-bold text-on-surface">Security &amp; Privacy</h2>
+</div>
+<div class="space-y-6">
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant">lock</span>
+<div>
+<p class="font-bold text-on-surface">Password</p>
+<p class="text-xs text-on-surface-variant">Last changed 3 months ago</p>
+</div>
+</div>
+<button class="text-xs font-bold text-primary hover:underline">Change</button>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant">authenticator</span>
+<div>
+<p class="font-bold text-on-surface">Two-Factor Authentication</p>
+<p class="text-xs text-on-surface-variant">Secure your account with 2FA</p>
+</div>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer right-0 border-primary" id="toggle2fa" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-primary cursor-pointer" for="toggle2fa"></label>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant">devices</span>
+<div>
+<p class="font-bold text-on-surface">Active Sessions</p>
+<p class="text-xs text-on-surface-variant">3 devices currently logged in</p>
+</div>
+</div>
+<button class="text-xs font-bold text-on-surface-variant hover:text-error transition-colors">Manage</button>
+</div>
+</div>
+</section>
+<!-- Section: Notifications -->
+<section class="lg:col-span-6 bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<div class="flex items-center gap-4 mb-8">
+<span class="material-symbols-outlined text-tertiary text-2xl">notifications_active</span>
+<h2 class="text-xl font-bold text-on-surface">Notification Preferences</h2>
+</div>
+<div class="space-y-8">
+<div class="flex items-start justify-between gap-4">
+<div>
+<p class="font-bold text-on-surface">Email Notifications</p>
+<p class="text-sm text-on-surface-variant">Receive weekly insight digests and platform updates via email.</p>
+</div>
+<input checked="" class="h-6 w-6 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</div>
+<div class="border-t border-outline-variant/10 pt-6 flex items-start justify-between gap-4">
+<div>
+<p class="font-bold text-on-surface">Push Notifications</p>
+<p class="text-sm text-on-surface-variant">Real-time alerts for system critical events and student interactions.</p>
+</div>
+<input checked="" class="h-6 w-6 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</div>
+<div class="border-t border-outline-variant/10 pt-6 flex items-start justify-between gap-4">
+<div>
+<p class="font-bold text-on-surface">Marketing &amp; Research</p>
+<p class="text-sm text-on-surface-variant">Help us improve Horizon by participating in beta tests and surveys.</p>
+</div>
+<input class="h-6 w-6 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</div>
+</div>
+</section>
+<!-- Danger Zone -->
+<section class="lg:col-span-12 border-2 border-dashed border-error/20 rounded-xl p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 bg-error-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-3xl">delete_forever</span>
+</div>
+<div>
+<h2 class="text-xl font-bold text-error">Deactivate Account</h2>
+<p class="text-on-surface-variant text-sm">Once deleted, your gallery data and insights cannot be recovered.</p>
+</div>
+</div>
+<button class="px-8 py-3 bg-error text-white font-bold rounded-lg hover:bg-red-700 transition-colors">Delete Account</button>
+</section>
+</div>
+</main>
+</div>
+<!-- BottomNavBar Shell (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 md:hidden bg-white/90 dark:bg-slate-900/90 backdrop-blur-md z-50 rounded-t-2xl shadow-[0_-4px_20px_rgba(0,0,0,0.05)] border-t border-slate-100 dark:border-slate-800">
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 font-bold font-['Inter'] text-[10px]">
+<span class="material-symbols-outlined">home</span> Home
+        </button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 font-bold font-['Inter'] text-[10px]">
+<span class="material-symbols-outlined">event_note</span> Schedule
+        </button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 font-bold font-['Inter'] text-[10px]">
+<span class="material-symbols-outlined">chat_bubble</span> Inbox
+        </button>
+<button class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-xl px-5 py-1 font-bold font-['Inter'] text-[10px] scale-110 duration-300">
+<span class="material-symbols-outlined">bar_chart</span> Stats
+        </button>
+</nav>
+<!-- Contextual FAB (Hidden on Settings as per rules) -->
+<!-- Suppression logic applied: No FAB on Settings/Profile screens -->
+<!-- Global Signature Banner (The "Soul" of the UI) -->
+<div class="fixed bottom-0 left-0 w-full p-4 pointer-events-none hidden md:block">
+<div class="max-w-7xl mx-auto flex justify-end">
+<div class="pointer-events-auto bg-primary text-white p-6 rounded-2xl shadow-2xl flex items-center gap-8 max-w-lg" style="background: linear-gradient(135deg, #005ac2 0%, #2573e6 100%);">
+<div class="flex-1">
+<p class="text-xs font-bold uppercase tracking-widest text-white/60 mb-1">Status Report</p>
+<p class="text-lg font-bold">Account synchronization is active.</p>
+</div>
+<button class="px-6 py-3 bg-white text-primary font-bold rounded-lg shadow-sm hover:scale-95 transition-transform">Support</button>
+</div>
+</div>
+</div>
+</body></html>

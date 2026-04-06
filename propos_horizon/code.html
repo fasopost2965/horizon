@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>À propos - Horizon Educational Platform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#f7f9fb",
+                      "error": "#ba1a1a",
+                      "surface-tint": "#005ac2",
+                      "surface-dim": "#d8dadc",
+                      "inverse-primary": "#adc6ff",
+                      "surface-variant": "#e0e3e5",
+                      "tertiary-container": "#dd3739",
+                      "secondary": "#9d4300",
+                      "on-secondary": "#ffffff",
+                      "tertiary": "#b91a24",
+                      "surface-container-highest": "#e0e3e5",
+                      "outline-variant": "#c1c6d6",
+                      "on-tertiary-container": "#150001",
+                      "on-primary-fixed": "#001a42",
+                      "inverse-surface": "#2d3133",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed": "#ffdad7",
+                      "on-tertiary-fixed": "#410004",
+                      "inverse-on-surface": "#eff1f3",
+                      "tertiary-fixed-dim": "#ffb3ad",
+                      "on-surface": "#191c1e",
+                      "surface-container-high": "#e6e8ea",
+                      "outline": "#727785",
+                      "primary-fixed": "#d8e2ff",
+                      "primary": "#005ac2",
+                      "on-background": "#191c1e",
+                      "secondary-fixed-dim": "#ffb690",
+                      "background": "#f7f9fb",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "surface-container-low": "#f2f4f6",
+                      "surface-bright": "#f7f9fb",
+                      "on-error": "#ffffff",
+                      "surface-container": "#eceef0",
+                      "primary-fixed-dim": "#adc6ff",
+                      "on-tertiary-fixed-variant": "#930013",
+                      "on-secondary-fixed-variant": "#783200",
+                      "on-secondary-fixed": "#341100",
+                      "on-secondary-container": "#5c2400",
+                      "on-primary-fixed-variant": "#004395",
+                      "error-container": "#ffdad6",
+                      "secondary-container": "#fd761a",
+                      "secondary-fixed": "#ffdbca",
+                      "on-primary-container": "#ffffff",
+                      "primary-container": "#2573e6",
+                      "on-surface-variant": "#414754",
+                      "on-primary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Plus Jakarta Sans"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-header { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 right-0 w-full z-40 bg-white/85 backdrop-blur-md flex justify-between items-center h-16 px-8 shadow-sm">
+<div class="flex items-center gap-4">
+<span class="text-xl font-black text-blue-700 tracking-tight">Horizon</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex gap-8 text-slate-600 font-medium text-sm">
+<a class="hover:text-blue-700 transition-colors" href="#">Notre Mission</a>
+<a class="hover:text-blue-700 transition-colors" href="#">Pédagogie</a>
+<a class="hover:text-blue-700 transition-colors" href="#">Équipe</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-600 cursor-pointer hover:text-blue-700">search</span>
+<span class="material-symbols-outlined text-slate-600 cursor-pointer hover:text-blue-700">notifications</span>
+<img alt="ACHRAF" class="w-8 h-8 rounded-full object-cover" data-alt="professional headshot of a smiling man with neat hair and a friendly expression in a bright indoor setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgSdSiGF38f2qGKwZriIQCGPp900Ea6aOF_5wCGBdptbNBH_85ioz4A26Y3k8NxYnDenEYOmEe7zbYeGxyu23S5OzVzgc5ztSZV-xploN3HIbM-RSzu6Hq45KnWSBM8T819huw93O__NUtrnxHNetFP04wKM4i5M2HGTsK66L3Rg1u7tzD2Ad_xG6V9AjO0Zx8NkvAY2XO5tV3RVNyJJwHZBgRJ6h0DvCuQM21Kg_X2lKnUrD7dE4fFOqZtvh34l_de3KbM7mfxw"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-20 max-w-7xl mx-auto px-6 lg:px-8">
+<!-- Hero Section: Notre Mission -->
+<section class="mb-24">
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+<div class="space-y-6">
+<span class="text-primary font-bold tracking-widest text-xs uppercase">NOTRE MISSION</span>
+<h1 class="text-5xl lg:text-6xl font-extrabold text-on-surface leading-tight tracking-tight">
+                        Éclairer le potentiel de chaque <span class="text-primary">étudiant</span>.
+                    </h1>
+<p class="text-lg text-on-surface-variant leading-relaxed max-w-xl">
+                        Chez Horizon, nous croyons que l'éducation n'est pas un moule uniforme. Notre mission est de transformer l'apprentissage en une expérience personnalisée qui respecte le rythme et les forces uniques de chaque apprenant.
+                    </p>
+<div class="flex gap-4 pt-4">
+<button class="bg-primary text-on-primary px-8 py-3 rounded-md font-semibold hover:bg-primary-container transition-all shadow-sm active:scale-95">Découvrir nos outils</button>
+<button class="bg-surface-container-low text-primary px-8 py-3 rounded-md font-semibold hover:bg-surface-container transition-all active:scale-95">Nous contacter</button>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary/5 rounded-3xl -rotate-2 group-hover:rotate-0 transition-transform duration-500"></div>
+<img class="relative rounded-2xl shadow-2xl w-full h-[500px] object-cover" data-alt="diverse group of college students collaborating on a creative project in a modern sunlit classroom with laptops and sketches" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0h3Cyr6t1a890xPIH9tp-VLOK5TobiV2femCSq4QrAY678m9qL861TNuYq-iSCnG3OvR1NWWBvXppmWtSwOIzDxznUL9cbw29eseXt_vAqjMpT2pBAqBQGWY0bRcJQD7S7ImSxjtil6xnl20y4waXbxzfIt4YhlHkzPY5tcUijjCaWPdujr0hsw8nHB4hUOYcA8VEH7q84TRDpMub1QwWXfdsPZ71e1aMyXF7TizGTetn4-KyY2j1vvjP19GorIb8_WPQYGCT-g"/>
+</div>
+</div>
+</section>
+<!-- Pedagogy Section: Les Intelligences Multiples -->
+<section class="mb-24 p-12 bg-surface-container-low rounded-[2rem]">
+<div class="text-center mb-16 space-y-4">
+<h2 class="text-4xl font-bold tracking-tight">La Théorie des Intelligences Multiples</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Fondée sur les travaux de Howard Gardner, notre approche pédagogique reconnaît huit formes d'intelligence distinctes.</p>
+</div>
+<!-- Bento Grid for Intelligences -->
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+<!-- Intelligence Card 1 -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow group">
+<div class="w-12 h-12 bg-blue-50 text-primary rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">menu_book</span>
+</div>
+<h3 class="font-bold text-xl mb-3">Linguistique</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Capacité à utiliser et à comprendre les mots et les nuances du langage.</p>
+</div>
+<!-- Intelligence Card 2 -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow group">
+<div class="w-12 h-12 bg-orange-50 text-secondary rounded-xl flex items-center justify-center mb-6 group-hover:bg-secondary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">calculate</span>
+</div>
+<h3 class="font-bold text-xl mb-3">Logique</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Aisance avec les nombres, le raisonnement déductif et la résolution de problèmes.</p>
+</div>
+<!-- Intelligence Card 3 -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow group md:col-span-2">
+<div class="flex gap-8 items-center h-full">
+<div class="w-20 h-20 bg-red-50 text-tertiary rounded-2xl flex items-center justify-center shrink-0 group-hover:bg-tertiary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-4xl">diversity_3</span>
+</div>
+<div>
+<h3 class="font-bold text-xl mb-3">Interpersonnelle</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Comprendre les autres, coopérer et agir avec empathie au sein d'un groupe social.</p>
+</div>
+</div>
+</div>
+<!-- Intelligence Card 4 -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow group">
+<div class="w-12 h-12 bg-blue-50 text-primary rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">palette</span>
+</div>
+<h3 class="font-bold text-xl mb-3">Spatiale</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Percevoir le monde visuel avec précision et transformer ces perceptions.</p>
+</div>
+<!-- Intelligence Card 5 -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow group">
+<div class="w-12 h-12 bg-green-50 text-emerald-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">forest</span>
+</div>
+<h3 class="font-bold text-xl mb-3">Naturaliste</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Sensibilité aux caractéristiques du monde vivant et de l'environnement.</p>
+</div>
+<!-- Intelligence Card 6 -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow group md:col-span-2">
+<div class="flex gap-8 items-center h-full">
+<div class="w-20 h-20 bg-primary-fixed text-primary rounded-2xl flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-4xl">music_note</span>
+</div>
+<div>
+<h3 class="font-bold text-xl mb-3">Musicale</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Aptitude à percevoir, distinguer, transformer et exprimer des formes musicales.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Team Section: Notre Équipe -->
+<section class="mb-24">
+<div class="flex justify-between items-end mb-12">
+<div class="max-w-xl">
+<h2 class="text-4xl font-extrabold tracking-tight mb-4">Rencontrez nos experts</h2>
+<p class="text-on-surface-variant">Une équipe pluridisciplinaire de pédagogues, de psychologues et d'ingénieurs passionnés par le futur de l'éducation.</p>
+</div>
+<div class="hidden lg:block">
+<button class="flex items-center gap-2 text-primary font-bold group">
+                        Rejoindre l'aventure
+                        <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Team Member 1 -->
+<div class="space-y-4">
+<img class="w-full aspect-[4/5] object-cover rounded-2xl shadow-sm grayscale hover:grayscale-0 transition-all duration-500" data-alt="professional portrait of a confident woman educator with dark hair in a business-casual navy blazer against a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgXDQVzhcAu3eXcVBCIK2-ZWiOuDzEXKRjenmxr4tSVbM4IgsY_loacgTFY1gF3OXIo8p_KmEzq0lb8CqjsE9Oj_iTpR88ScMit8809AdDslATy9ou4QvXjX0AKHDaTioLnwQXoHQfmcCH9o5k4xp1OhaalizHXJ9_bj_lghQpk9G27iiTak4UaqsMil9gR8dYHixa9HLv9VyDt4tEg63Am2_iWZDwVPkPzEDoW4go-SIyn6W69Cf0hKaDKjraFSNgCmbWF88PKQ"/>
+<div>
+<h4 class="font-bold text-lg">Dr. Amélie Laurent</h4>
+<p class="text-sm text-primary font-medium">Fondatrice &amp; Directrice Pédagogique</p>
+</div>
+</div>
+<!-- Team Member 2 -->
+<div class="space-y-4">
+<img class="w-full aspect-[4/5] object-cover rounded-2xl shadow-sm grayscale hover:grayscale-0 transition-all duration-500" data-alt="smiling middle-aged man with short hair wearing glasses and a grey sweater in a modern office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3vsFn_ZBHY07III7Mz-1FtzARcH49BpU3LqeS2A6_m_4KdpRDf7xikIvIrbT9NAVUKpYwIg9dw21zLh_0P1F1cPp79E2DudsTwVRiZ8zKnXaf9habLZP7Sx86mTi14uTmWugEbTtsoCve1LJQPERmYTCHOI5aq8py0E9eG9rxOY5T9CmReNZBTGLLWr4GqCqXN_20tQtECmf1k3hbzecaxYNG4hEtSF8MXXL9-JBiHEQEEw3grV_0vTF9_5sMX8pQQWc9R4Mveg"/>
+<div>
+<h4 class="font-bold text-lg">Julien Moreau</h4>
+<p class="text-sm text-primary font-medium">Responsable IA &amp; Technologie</p>
+</div>
+</div>
+<!-- Team Member 3 -->
+<div class="space-y-4">
+<img class="w-full aspect-[4/5] object-cover rounded-2xl shadow-sm grayscale hover:grayscale-0 transition-all duration-500" data-alt="close up portrait of a young professional woman with a warm smile wearing a white linen shirt in soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEKfyD51GtzDzKlllF1hxwkPEo-lHA4VaXOfx8NW5vqFx_3F5VgobEVMgWWIRwkMoYZdboHHIRsSPACwzRuGoRg-3jy4QzwiV09dfeBy6w2fWRFmMIACK_iTRJFFktcpeBJOKQGoCIU0C3ddsORbWgWGV_CEQOK-nFxqoYQj_47M_phQcRBtVP_1bprIdp3YSEg5zcyLSFQfUyXqY4rZX4wNpH-eYefprwmlTXiaCjUWhlMITo0MJPlI1qDqYj0a5nHjv5sviYaA"/>
+<div>
+<h4 class="font-bold text-lg">Sofia Benali</h4>
+<p class="text-sm text-primary font-medium">Psychologue de l'Éducation</p>
+</div>
+</div>
+<!-- Team Member 4 -->
+<div class="space-y-4">
+<img class="w-full aspect-[4/5] object-cover rounded-2xl shadow-sm grayscale hover:grayscale-0 transition-all duration-500" data-alt="portrait of a man with a beard and friendly eyes wearing a stylish jacket, standing in a bright minimalist hallway" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5BbqRtJiLpxjCKSNOuFfl6urtkjOAWnYCfk1ca5vakx56jOm0I6oGkONXeFqX1e7zRX2FErjeyjl9YnFv3eNHwJ3phRMEsGKm8htKQIzHnv1yz-qpTob8IpNoPW0DYSh00e3R01kGMFmCjdVNZveie1Bp_NcwlTE62dcOwkAvrJe6S_rCQfhgVairyrgPp-72FKKHBwA6QqmylxWtbx_H3LV9lhxSBQH_xs7EGOz6d2P6eP16m2oDFvhoGo7RoWBO164jpc_Cww"/>
+<div>
+<h4 class="font-bold text-lg">Marc Dubois</h4>
+<p class="text-sm text-primary font-medium">Directeur des Opérations</p>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Signature Banner -->
+<section class="bg-gradient-to-br from-primary to-primary-container p-12 lg:p-20 rounded-3xl text-on-primary overflow-hidden relative">
+<div class="relative z-10 max-w-2xl">
+<h2 class="text-4xl font-bold mb-6">Prêt à réinventer votre façon d'enseigner ?</h2>
+<p class="text-lg text-primary-fixed-dim mb-10 leading-relaxed">
+                    Rejoignez des milliers d'éducateurs qui utilisent déjà Horizon pour créer des parcours d'apprentissage mémorables et efficaces.
+                </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-surface-container-lowest text-primary px-10 py-4 rounded-xl font-bold hover:bg-opacity-90 transition-all">Commencer gratuitement</button>
+<button class="border border-white/30 backdrop-blur-sm text-white px-10 py-4 rounded-xl font-bold hover:bg-white/10 transition-all">Demander une démo</button>
+</div>
+</div>
+<!-- Decorative Element -->
+<div class="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[300px] absolute -right-20 -top-20" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low pt-20 pb-10">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-12 mb-16">
+<div class="col-span-2">
+<span class="text-2xl font-black text-primary tracking-tight mb-6 block">Horizon</span>
+<p class="text-on-surface-variant text-sm leading-relaxed max-w-xs">
+                        La plateforme éducative qui s'adapte à chaque intelligence. Conçu pour les enseignants, optimisé pour les élèves.
+                    </p>
+</div>
+<div>
+<h5 class="font-bold mb-6 text-sm uppercase tracking-wider">Produit</h5>
+<ul class="space-y-4 text-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Tableau de bord</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Observations</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Outils</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Rapports</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold mb-6 text-sm uppercase tracking-wider">Compagnie</h5>
+<ul class="space-y-4 text-sm text-on-surface-variant">
+<li><a class="text-primary font-semibold" href="#">À propos</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Équipe</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Blog</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Carrières</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold mb-6 text-sm uppercase tracking-wider">Légal</h5>
+<ul class="space-y-4 text-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Confidentialité</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Conditions</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Cookies</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold mb-6 text-sm uppercase tracking-wider">Social</h5>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">share</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">public</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">alternate_email</span>
+</div>
+</div>
+</div>
+<div class="pt-8 border-t border-outline-variant/15 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-on-surface-variant">
+<p>© 2024 Horizon Platform. Tous droits réservés.</p>
+<div class="flex gap-8">
+<span>Hébergé en Europe</span>
+<span>Version 2.4.0</span>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IntelliMentor - Découvrez vos talents cachés</title>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#1A73E8',
+              secondary: '#10B981',
+              accent: '#F59E0B',
+              dark: '#111827',
+              light: '#F9FAFB'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          borderRadius: {
+            'none': '0',
+            'sm': '0.125rem',
+            DEFAULT: '0.25rem',
+            'md': '0.375rem',
+            'lg': '0.5rem',
+            'xl': '0.75rem',
+            '2xl': '1rem',
+            '3xl': '1.5rem',
+            'full': '9999px',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-layout">
+    /* Custom spacing and typography refinements */
+    body {
+      color: #374151;
+      line-height: 1.6;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #1A73E8 0%, #10B981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-image-container {
+      position: relative;
+    }
+    /* Simple simulation of the intelligence diagram in the hero */
+    .intelligence-blob {
+      filter: blur(40px);
+      opacity: 0.15;
+    }
+  </style>
+</head>
+<body class="bg-white font-sans antialiased">
+<!-- BEGIN: MainHeader -->
+<header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-20">
+<!-- Logo -->
+<div class="flex-shrink-0 flex items-center gap-2">
+<div class="w-8 h-8 bg-brand-primary rounded-lg flex items-center justify-center">
+<span class="text-white font-bold text-xl">I</span>
+</div>
+<span class="font-extrabold text-xl tracking-tight text-gray-900">INTELLIMENTOR</span>
+</div>
+<!-- Navigation Links -->
+<nav class="hidden md:flex space-x-8">
+<a class="text-sm font-semibold text-gray-900 hover:text-brand-primary transition-colors" href="#">Accueil</a>
+<a class="text-sm font-semibold text-gray-500 hover:text-brand-primary transition-colors" href="#">Test d'intelligences</a>
+<a class="text-sm font-semibold text-gray-500 hover:text-brand-primary transition-colors" href="#">À Propos</a>
+<a class="text-sm font-semibold text-gray-500 hover:text-brand-primary transition-colors" href="#">Contact</a>
+</nav>
+<!-- Auth Buttons -->
+<div class="flex items-center space-x-4">
+<a class="text-sm font-semibold text-gray-700 hover:text-brand-primary px-3 py-2" href="#">Se Connecter</a>
+<a class="text-sm font-semibold bg-brand-primary text-white px-5 py-2.5 rounded-lg shadow-sm hover:bg-blue-700 transition-all" href="#">S'inscrire</a>
+</div>
+</div>
+</div>
+</header>
+<!-- END: MainHeader -->
+<main>
+<!-- BEGIN: HeroSection -->
+<section class="relative pt-16 pb-24 lg:pt-32 lg:pb-40 overflow-hidden">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+<!-- Text Content -->
+<div data-purpose="hero-content">
+<span class="inline-block px-3 py-1 text-xs font-bold text-brand-primary uppercase tracking-widest bg-blue-50 rounded-full mb-6">
+              Orientation scolaire innovante
+            </span>
+<h1 class="text-4xl lg:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
+              Découvrez vos <span class="text-brand-accent">talents cachés</span> avec la théorie des intelligences multiples
+            </h1>
+<p class="text-lg text-gray-600 mb-10 max-w-lg">
+              Notre plateforme d'orientation scolaire personnalisée analyse vos forces cognitives pour vous guider vers les filières et métiers qui correspondent le mieux à votre profil unique.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<a class="inline-flex justify-center items-center px-8 py-4 bg-brand-primary text-white font-bold rounded-xl shadow-lg shadow-blue-200 hover:bg-blue-700 hover:-translate-y-0.5 transition-all" href="#">
+                Commencer le test
+              </a>
+<a class="inline-flex justify-center items-center px-8 py-4 bg-white border-2 border-gray-100 text-gray-700 font-bold rounded-xl hover:bg-gray-50 transition-all" href="#">
+                En savoir plus
+              </a>
+</div>
+</div>
+<!-- Graphic/Illustration -->
+<div class="relative flex justify-center items-center">
+<div class="relative w-full max-w-lg aspect-square flex items-center justify-center">
+<!-- Abstract visual representation from image -->
+<img alt="Théorie des Intelligences Multiples Diagram" class="w-full h-auto object-contain z-10" src="https://lh3.googleusercontent.com/aida/ADBb0uhQwxj5zCWgSmBPxnBdzb4q7WaQXYPkggTipAh3_qarv0m3zqiDTBYzZuO90wwSC6Pu2FxODYq8iRDq_grj4jOv6hBn7nSmT5ZKHgCKtZFEURVDn5_pNF95Fo60t0itUYYIy8mr9MzQbOYtMpU44JnuxkHzx20wrAiBug_2dY7U2JHFQ-Z6lJ2wqRxmlLBgZUL8nIjYDtx9n4wYmU23QZu43wTtvNbR03GRztN-dG-gkOrbPm9NYoljZ_Rj-fQ5xQziZjyplKI"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: FeaturesSection -->
+<section class="py-24 bg-gray-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-20">
+<h2 class="text-3xl font-extrabold text-gray-900 mb-4">Fonctionnalités principales</h2>
+<p class="text-lg text-gray-500 max-w-2xl mx-auto">
+            Découvrez comment notre plateforme peut vous aider à mieux comprendre vos talents et à faire des choix d'orientation éclairés.
+          </p>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Feature 1: Tests -->
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-purpose="feature-card">
+<div class="w-12 h-12 bg-blue-50 text-brand-primary rounded-xl flex items-center justify-center mb-6">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h3 class="text-xl font-bold text-gray-900 mb-3">Tests d'intelligences multiples</h3>
+<p class="text-gray-600">Évaluez vos différentes formes d'intelligence grâce à nos tests interactifs basés sur la théorie de Gardner.</p>
+</div>
+<!-- Feature 2: Profilage -->
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-purpose="feature-card">
+<div class="w-12 h-12 bg-green-50 text-brand-secondary rounded-xl flex items-center justify-center mb-6">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h3 class="text-xl font-bold text-gray-900 mb-3">Profilage personnalisé</h3>
+<p class="text-gray-600">Visualisez vos forces et vos talents sous forme de graphiques détaillés et faciles à comprendre.</p>
+</div>
+<!-- Feature 3: Base de données -->
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-purpose="feature-card">
+<div class="w-12 h-12 bg-yellow-50 text-brand-accent rounded-xl flex items-center justify-center mb-6">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h3 class="text-xl font-bold text-gray-900 mb-3">Base de données éducative</h3>
+<p class="text-gray-600">Accédez à un référentiel complet de filières, formations et métiers correspondant à vos intelligences dominantes.</p>
+</div>
+<!-- Feature 4: Recommandations -->
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-purpose="feature-card">
+<div class="w-12 h-12 bg-blue-50 text-brand-primary rounded-xl flex items-center justify-center mb-6">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h3 class="text-xl font-bold text-gray-900 mb-3">Recommandations personnalisées</h3>
+<p class="text-gray-600">Recevez des suggestions de parcours scolaires et professionnels adaptés à votre profil unique.</p>
+</div>
+<!-- Feature 5: Espace collaboratif -->
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-purpose="feature-card">
+<div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center mb-6">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h3 class="text-xl font-bold text-gray-900 mb-3">Espace collaboratif</h3>
+<p class="text-gray-600">Profitez d'un suivi personnalisé et d'interactions avec vos enseignants et conseillers d'orientation.</p>
+</div>
+<!-- Feature 6: Exploration -->
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-purpose="feature-card">
+<div class="w-12 h-12 bg-red-50 text-red-500 rounded-xl flex items-center justify-center mb-6">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h3 class="text-xl font-bold text-gray-900 mb-3">Exploration des métiers</h3>
+<p class="text-gray-600">Découvrez des métiers qui correspondent à vos talents naturels et à vos préférences personnelles.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: FeaturesSection -->
+<!-- BEGIN: TestimonialsSection -->
+<section class="py-24 bg-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h2 class="text-3xl font-extrabold text-gray-900 mb-4">Ce qu'ils en disent</h2>
+<p class="text-lg text-gray-500">Découvrez comment IntelliMentor a aidé élèves, enseignants et parents dans leurs parcours d'orientation.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<!-- Testimonial 1 -->
+<div class="bg-gray-50 p-8 rounded-2xl flex flex-col justify-between" data-purpose="testimonial-card">
+<p class="text-gray-700 italic mb-8">
+              "Grâce à IntelliMentor, j'ai découvert que mon intelligence interpersonnelle était très développée. Cela m'a aidée à choisir une filière en psychologie que je n'aurais jamais envisagée autrement !"
+            </p>
+<div class="flex items-center">
+<div class="w-10 h-10 bg-blue-100 text-brand-primary font-bold rounded-full flex items-center justify-center mr-3">SL</div>
+<div>
+<h4 class="font-bold text-gray-900 text-sm">Sophie L.</h4>
+<p class="text-gray-500 text-xs text-brand-primary">Élève en Terminale</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="bg-gray-50 p-8 rounded-2xl flex flex-col justify-between" data-purpose="testimonial-card">
+<p class="text-gray-700 italic mb-8">
+              "Un outil révolutionnaire pour l'accompagnement des élèves. La visualisation des différentes intelligences permet des discussions plus riches et constructives sur leur orientation."
+            </p>
+<div class="flex items-center">
+<div class="w-10 h-10 bg-green-100 text-brand-secondary font-bold rounded-full flex items-center justify-center mr-3">TB</div>
+<div>
+<h4 class="font-bold text-gray-900 text-sm">Thomas B.</h4>
+<p class="text-gray-500 text-xs text-brand-secondary">Professeur Principal</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="bg-gray-50 p-8 rounded-2xl flex flex-col justify-between" data-purpose="testimonial-card">
+<p class="text-gray-700 italic mb-8">
+              "Mon fils a toujours eu des difficultés à l'école traditionnelle mais excellait dans des domaines créatifs. IntelliMentor a validé ses talents et l'a dirigé vers une voie où il s'épanouit enfin."
+            </p>
+<div class="flex items-center">
+<div class="w-10 h-10 bg-yellow-100 text-brand-accent font-bold rounded-full flex items-center justify-center mr-3">MC</div>
+<div>
+<h4 class="font-bold text-gray-900 text-sm">Marie C.</h4>
+<p class="text-gray-500 text-xs text-brand-accent">Parent d'élève</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: TestimonialsSection -->
+<!-- BEGIN: CTASection -->
+<section class="py-20 bg-brand-primary relative overflow-hidden">
+<!-- Decorative circles -->
+<div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 bg-white/10 rounded-full"></div>
+<div class="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-64 h-64 bg-white/10 rounded-full"></div>
+<div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+<h2 class="text-3xl md:text-4xl font-extrabold text-white mb-6">Prêt à découvrir votre profil d'intelligence ?</h2>
+<p class="text-lg text-blue-100 mb-10">Commencez dès maintenant votre parcours vers une orientation scolaire qui correspond vraiment à qui vous êtes.</p>
+<div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+<a class="w-full sm:w-auto px-8 py-4 bg-white text-brand-primary font-bold rounded-xl hover:bg-blue-50 transition-colors shadow-xl" href="#">
+            S'inscrire et faire le test
+          </a>
+</div>
+</div>
+</section>
+<!-- END: CTASection -->
+</main>
+<!-- BEGIN: Footer -->
+<footer class="bg-gray-50 pt-20 pb-10 border-t border-gray-200">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-12 mb-16">
+<!-- Brand Info -->
+<div class="col-span-2 md:col-span-1">
+<div class="flex items-center gap-2 mb-6">
+<div class="w-6 h-6 bg-brand-primary rounded flex items-center justify-center">
+<span class="text-white font-bold text-xs">I</span>
+</div>
+<span class="font-bold text-gray-900">INTELLIMENTOR</span>
+</div>
+<p class="text-sm text-gray-500">Plateforme d'orientation scolaire basée sur la théorie des intelligences multiples.</p>
+</div>
+<!-- Navigation Links -->
+<div>
+<h4 class="font-bold text-gray-900 mb-6 uppercase text-xs tracking-widest">Navigation</h4>
+<ul class="space-y-4">
+<li><a class="text-sm text-gray-500 hover:text-brand-primary" href="#">Accueil</a></li>
+<li><a class="text-sm text-gray-500 hover:text-brand-primary" href="#">Test d'intelligences</a></li>
+<li><a class="text-sm text-gray-500 hover:text-brand-primary" href="#">À Propos</a></li>
+<li><a class="text-sm text-gray-500 hover:text-brand-primary" href="#">Contact</a></li>
+<li><a class="text-sm text-gray-500 hover:text-brand-primary" href="#">Ressources</a></li>
+</ul>
+</div>
+<!-- Resources -->
+<div>
+<h4 class="font-bold text-gray-900 mb-6 uppercase text-xs tracking-widest">Ressources</h4>
+<ul class="space-y-4">
+<li><a class="text-sm text-gray-500 hover:text-brand-primary" href="#">FAQ</a></li>
+<li><a class="text-sm text-gray-500 hover:text-brand-primary" href="#">Blog</a></li>
+<li><a class="text-sm text-gray-500 hover:text-brand-primary" href="#">Recherche</a></li>
+<li><a class="text-sm text-gray-500 hover:text-brand-primary" href="#">Espace Enseignants</a></li>
+</ul>
+</div>
+<!-- Contact -->
+<div>
+<h4 class="font-bold text-gray-900 mb-6 uppercase text-xs tracking-widest">Contact</h4>
+<ul class="space-y-4">
+<li class="text-sm text-gray-500">info@horizon.fr</li>
+<li class="text-sm text-gray-500">+33 (0)1 23 45 67 89</li>
+<li class="text-sm text-gray-500">75 Rue de Paris<br/>75001 Paris, France</li>
+</ul>
+</div>
+</div>
+<!-- Bottom Footer -->
+<div class="pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-xs text-gray-400">© 2023 IntelliMentor. Tous droits réservés.</p>
+<div class="flex space-x-6">
+<a class="text-xs text-gray-400 hover:text-gray-600" href="#">Confidentialité</a>
+<a class="text-xs text-gray-400 hover:text-gray-600" href="#">Conditions d'utilisation</a>
+<a class="text-xs text-gray-400 hover:text-gray-600" href="#">Cookies</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- END: Footer -->
+</body></html>

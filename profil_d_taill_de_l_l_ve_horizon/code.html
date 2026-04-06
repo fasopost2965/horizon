@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Profile Detail - Horizon</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "outline": "#727785",
+                    "secondary": "#9d4300",
+                    "on-tertiary-container": "#150001",
+                    "on-primary-fixed-variant": "#004395",
+                    "surface-container": "#eceef0",
+                    "primary": "#005ac2",
+                    "on-secondary-fixed-variant": "#783200",
+                    "secondary-fixed": "#ffdbca",
+                    "surface-bright": "#f7f9fb",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#dd3739",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#410004",
+                    "surface": "#f7f9fb",
+                    "primary-fixed": "#d8e2ff",
+                    "inverse-surface": "#2d3133",
+                    "on-surface-variant": "#414754",
+                    "outline-variant": "#c1c6d6",
+                    "on-secondary-container": "#5c2400",
+                    "surface-dim": "#d8dadc",
+                    "background": "#f7f9fb",
+                    "surface-variant": "#e0e3e5",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed": "#ffdad7",
+                    "on-tertiary-fixed-variant": "#930013",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#adc6ff",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-primary-container": "#ffffff",
+                    "secondary-container": "#fd761a",
+                    "secondary-fixed-dim": "#ffb690",
+                    "on-primary-fixed": "#001a42",
+                    "on-background": "#191c1e",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "on-secondary-fixed": "#341100",
+                    "tertiary": "#b91a24",
+                    "on-surface": "#191c1e",
+                    "surface-tint": "#005ac2",
+                    "tertiary-fixed-dim": "#ffb3ad",
+                    "error": "#ba1a1a",
+                    "inverse-primary": "#adc6ff",
+                    "inverse-on-surface": "#eff1f3",
+                    "primary-container": "#2573e6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background">
+<!-- SideNavBar Component -->
+<aside class="h-screen w-72 fixed left-0 top-0 overflow-y-auto bg-slate-100 dark:bg-slate-950 flex flex-col py-6 px-4 gap-2 z-50">
+<div class="mb-8 px-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div>
+<div class="text-2xl font-black tracking-tight text-blue-700 dark:text-blue-400">EduInsight</div>
+<div class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Premium Learning</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-700 font-plus-jakarta font-semibold text-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-700 font-plus-jakarta font-semibold text-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined">school</span> Classes
+            </a>
+<!-- Active State: Student Profiles -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-blue-700 dark:text-blue-300 font-bold border-r-4 border-blue-600 bg-blue-50/50 dark:bg-blue-900/10 font-plus-jakarta text-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span> Student Profiles
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-700 font-plus-jakarta font-semibold text-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined">visibility</span> Observations
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-700 font-plus-jakarta font-semibold text-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined">build</span> Tools
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-700 font-plus-jakarta font-semibold text-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined">mail</span> Communication
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-700 font-plus-jakarta font-semibold text-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined">assessment</span> Reports
+            </a>
+</nav>
+<div class="mt-auto border-t border-slate-200 dark:border-slate-800 pt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 hover:bg-slate-200/50 font-plus-jakarta font-semibold text-sm" href="#">
+<span class="material-symbols-outlined">help</span> Help
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 hover:bg-slate-200/50 font-plus-jakarta font-semibold text-sm" href="#">
+<span class="material-symbols-outlined">logout</span> Logout
+            </a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-72 min-h-screen bg-background">
+<!-- TopAppBar Component -->
+<header class="w-full sticky top-0 z-40 bg-slate-50/85 dark:bg-slate-900/85 backdrop-blur-md flex justify-between items-center px-8 py-3 ml-auto">
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold text-blue-700 dark:text-blue-400">Student Profile: Alex Johnson</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400 text-sm">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-1.5 text-sm focus:ring-2 ring-primary/20 w-64" placeholder="Search insights..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-tertiary rounded-full"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary-fixed overflow-hidden border-2 border-white shadow-sm">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Close-up portrait of a professional male educator with a warm smile in a brightly lit modern office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWyJI7mLup17tsnmZsY0_k4DzqgAE8Pgho0YQzXm8-AEFEQBPX2tcl14o7mtyQbdDr2DM6xdzR7jKr7nq6-26JsMbq7yw1tmsAMIr3YPwjCFgesgyILbrjln644v7tfwB78nErNxt2FAM2WrG1R6TIUuUBmah870N2zDLqkFgKjsaWOu5QU7LsC6z5RWlqibUGC_pWRdfZfaeB3hnYXi5EjUEsrlJ7UUQD5wg1IV4vAPaPRYXhxX3hmrAEI3R1po_B0QnKhJt4VA"/>
+</div>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-8">
+<!-- Hero Bento Header -->
+<section class="grid grid-cols-12 gap-6">
+<!-- Primary Identity Card -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest p-8 rounded-xl flex flex-col items-center text-center">
+<div class="w-32 h-32 rounded-3xl overflow-hidden mb-6 shadow-xl shadow-primary/10">
+<img alt="Student photo" class="w-full h-full object-cover" data-alt="Portrait of a focused high school student with glasses, wearing a casual sweater in a library setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsx6WHzMi3NDOs0Ff3LUf8h_inS82Q3H3w6GQ389oLbSyBsA4uTMltkfiAoPEYWoyKOgCt6PmVHYmCj5cTASJje5lXtQzd9p0CYrRcmsKhhjFKJeXZE8Ltzb5CiA2sbPo8S2OHsrBpKrQtbc9Bm6SNftbaj_I2zkShghaDENEyv-aEOsClS8dfBwvcawGCG_sKaRBKfXjUZU_VFTtjdbhdWS9M0wJWUBqhB1JP33mnfp_VFMeWUCvW687a53jAigoh3ElQ3EVa7A"/>
+</div>
+<h2 class="text-3xl font-bold tracking-tight text-on-surface mb-1">Alex Johnson</h2>
+<p class="text-on-surface-variant font-medium mb-6">Grade 11 • Tech &amp; Design Stream</p>
+<div class="grid grid-cols-2 gap-4 w-full">
+<div class="bg-surface-container-low p-4 rounded-lg">
+<div class="text-2xl font-bold text-primary">94%</div>
+<div class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Attendance</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg">
+<div class="text-2xl font-bold text-secondary">A+</div>
+<div class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Avg Grade</div>
+</div>
+</div>
+</div>
+<!-- Radar Chart / Cognitive Profile -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest p-8 rounded-xl flex flex-col">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="text-xl font-bold text-on-surface">Cognitive Profile</h3>
+<p class="text-sm text-on-surface-variant">The 8 Intelligences Distribution</p>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-primary-fixed text-on-primary-fixed text-xs font-bold rounded-full">Primary: Logical</span>
+<span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed text-xs font-bold rounded-full">Secondary: Visual</span>
+</div>
+</div>
+<div class="flex-1 flex items-center justify-center relative">
+<!-- Custom Radar Chart Visualization with SVGs -->
+<div class="w-64 h-64 relative">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 200 200">
+<!-- Background Circles -->
+<circle cx="100" cy="100" fill="none" r="90" stroke="#eceef0" stroke-width="1"></circle>
+<circle cx="100" cy="100" fill="none" r="60" stroke="#eceef0" stroke-width="1"></circle>
+<circle cx="100" cy="100" fill="none" r="30" stroke="#eceef0" stroke-width="1"></circle>
+<!-- Axes -->
+<line stroke="#eceef0" stroke-width="1" x1="100" x2="100" y1="10" y2="190"></line>
+<line stroke="#eceef0" stroke-width="1" x1="10" x2="190" y1="100" y2="100"></line>
+<line stroke="#eceef0" stroke-width="1" x1="36" x2="164" y1="36" y2="164"></line>
+<line stroke="#eceef0" stroke-width="1" x1="164" x2="36" y1="36" y2="164"></line>
+<!-- Profile Polygon -->
+<polygon fill="rgba(0, 90, 194, 0.2)" points="100,20 150,60 180,100 140,140 100,170 60,140 20,100 60,60" stroke="#005ac2" stroke-width="2"></polygon>
+</svg>
+<!-- Labels -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-4 text-[10px] font-bold text-slate-500 uppercase">Logical</div>
+<div class="absolute top-1/4 right-0 translate-x-4 text-[10px] font-bold text-slate-500 uppercase">Visual</div>
+<div class="absolute bottom-1/4 right-0 translate-x-4 text-[10px] font-bold text-slate-500 uppercase">Musical</div>
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-4 text-[10px] font-bold text-slate-500 uppercase">Kinesthetic</div>
+<div class="absolute bottom-1/4 left-0 -translate-x-4 text-[10px] font-bold text-slate-500 uppercase">Naturalist</div>
+<div class="absolute top-1/4 left-0 -translate-x-4 text-[10px] font-bold text-slate-500 uppercase">Linguistic</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Intelligence Deep Dive (Asymmetric Grid) -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-2xl font-bold tracking-tight">The 8 Intelligences</h3>
+<div class="flex gap-2">
+<button class="p-2 bg-surface-container-low rounded-lg hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Logical Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl hover:shadow-lg transition-shadow border-l-4 border-primary">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<span class="font-bold text-sm">Logical-Mathematical</span>
+</div>
+<div class="text-3xl font-extrabold text-on-surface mb-2">92%</div>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-4">Exceptional ability to solve abstract problems and identify complex patterns in data structures.</p>
+<div class="h-12 w-full flex items-end gap-1">
+<div class="flex-1 bg-primary/20 h-[40%] rounded-sm"></div>
+<div class="flex-1 bg-primary/20 h-[60%] rounded-sm"></div>
+<div class="flex-1 bg-primary/20 h-[75%] rounded-sm"></div>
+<div class="flex-1 bg-primary h-full rounded-sm"></div>
+</div>
+</div>
+<!-- Visual Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl hover:shadow-lg transition-shadow border-l-4 border-secondary-container">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-secondary-container">architecture</span>
+<span class="font-bold text-sm">Visual-Spatial</span>
+</div>
+<div class="text-3xl font-extrabold text-on-surface mb-2">88%</div>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-4">High capacity for mental rotation of 3D objects and spatial reasoning in design contexts.</p>
+<div class="h-12 w-full flex items-end gap-1">
+<div class="flex-1 bg-secondary-container/20 h-[30%] rounded-sm"></div>
+<div class="flex-1 bg-secondary-container/20 h-[50%] rounded-sm"></div>
+<div class="flex-1 bg-secondary-container h-[88%] rounded-sm"></div>
+<div class="flex-1 bg-secondary-container/60 h-[70%] rounded-sm"></div>
+</div>
+</div>
+<!-- Interpersonal Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl hover:shadow-lg transition-shadow">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-slate-400">groups</span>
+<span class="font-bold text-sm text-slate-600">Interpersonal</span>
+</div>
+<div class="text-3xl font-extrabold text-on-surface mb-2">74%</div>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-4">Strong emotional intelligence and ability to lead peer-to-peer collaborative projects.</p>
+<div class="h-12 w-full flex items-end gap-1">
+<div class="flex-1 bg-slate-200 h-[70%] rounded-sm"></div>
+<div class="flex-1 bg-slate-200 h-[65%] rounded-sm"></div>
+<div class="flex-1 bg-slate-400 h-[74%] rounded-sm"></div>
+<div class="flex-1 bg-slate-200 h-[60%] rounded-sm"></div>
+</div>
+</div>
+<!-- Linguistic Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl hover:shadow-lg transition-shadow">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-slate-400">menu_book</span>
+<span class="font-bold text-sm text-slate-600">Linguistic</span>
+</div>
+<div class="text-3xl font-extrabold text-on-surface mb-2">68%</div>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-4">Competent in clear communication, though prefers technical documentation over creative writing.</p>
+<div class="h-12 w-full flex items-end gap-1">
+<div class="flex-1 bg-slate-200 h-[60%] rounded-sm"></div>
+<div class="flex-1 bg-slate-400 h-[68%] rounded-sm"></div>
+<div class="flex-1 bg-slate-200 h-[55%] rounded-sm"></div>
+<div class="flex-1 bg-slate-200 h-[62%] rounded-sm"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Progress Charts & Career Recommendations -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Progress Over Time (Line Chart) -->
+<div class="col-span-12 lg:col-span-7 bg-surface-container-lowest p-8 rounded-xl">
+<div class="flex justify-between items-center mb-10">
+<h3 class="text-xl font-bold">Progress Timeline</h3>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-xs font-semibold text-on-surface-variant">Cognitive Peak</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-slate-200"></span>
+<span class="text-xs font-semibold text-on-surface-variant">Class Avg</span>
+</div>
+</div>
+</div>
+<div class="h-64 relative">
+<!-- Chart Lines (Simulated with SVGs) -->
+<svg class="w-full h-full" viewbox="0 0 800 200">
+<!-- Grid Lines -->
+<line stroke="#f2f4f6" stroke-width="1" x1="0" x2="800" y1="50" y2="50"></line>
+<line stroke="#f2f4f6" stroke-width="1" x1="0" x2="800" y1="100" y2="100"></line>
+<line stroke="#f2f4f6" stroke-width="1" x1="0" x2="800" y1="150" y2="150"></line>
+<!-- Average Line -->
+<path d="M0,160 Q100,150 200,155 T400,145 T600,150 T800,140" fill="none" stroke="#c1c6d6" stroke-dasharray="4" stroke-width="2"></path>
+<!-- Student Progress Line -->
+<path d="M0,140 Q100,120 200,90 T400,60 T600,40 T800,30" fill="none" stroke="#005ac2" stroke-linecap="round" stroke-width="4"></path>
+<!-- Key Dots -->
+<circle cx="200" cy="90" fill="#ffffff" r="6" stroke="#005ac2" stroke-width="2"></circle>
+<circle cx="400" cy="60" fill="#ffffff" r="6" stroke="#005ac2" stroke-width="2"></circle>
+<circle cx="600" cy="40" fill="#ffffff" r="6" stroke="#005ac2" stroke-width="2"></circle>
+<circle cx="800" cy="30" fill="#005ac2" r="8"></circle>
+</svg>
+<!-- X-Axis Labels -->
+<div class="flex justify-between mt-4 px-2">
+<span class="text-[10px] font-bold text-slate-400">OCT</span>
+<span class="text-[10px] font-bold text-slate-400">NOV</span>
+<span class="text-[10px] font-bold text-slate-400">DEC</span>
+<span class="text-[10px] font-bold text-slate-400">JAN</span>
+<span class="text-[10px] font-bold text-slate-400">FEB</span>
+</div>
+</div>
+</div>
+<!-- Career Path Recommendations -->
+<div class="col-span-12 lg:col-span-5 bg-surface-container-lowest p-8 rounded-xl flex flex-col">
+<h3 class="text-xl font-bold mb-6">Career Path Match</h3>
+<div class="space-y-4 flex-1">
+<!-- Match Item 1 -->
+<div class="group cursor-pointer">
+<div class="flex items-center justify-between p-4 rounded-xl border border-transparent hover:bg-surface-container-low transition-all">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-fixed rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">terminal</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Computer Engineering</h4>
+<p class="text-xs text-on-surface-variant">Top Tier • 98% Compatibility</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">arrow_forward_ios</span>
+</div>
+</div>
+<!-- Match Item 2 -->
+<div class="group cursor-pointer">
+<div class="flex items-center justify-between p-4 rounded-xl border border-transparent hover:bg-surface-container-low transition-all">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-secondary-fixed rounded-xl flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">architecture</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Architecture</h4>
+<p class="text-xs text-on-surface-variant">High Match • 89% Compatibility</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">arrow_forward_ios</span>
+</div>
+</div>
+<!-- Match Item 3 -->
+<div class="group cursor-pointer">
+<div class="flex items-center justify-between p-4 rounded-xl border border-transparent hover:bg-surface-container-low transition-all">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-tertiary-fixed rounded-xl flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">science</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Data Science</h4>
+<p class="text-xs text-on-surface-variant">Strong Potential • 85% Compatibility</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">arrow_forward_ios</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-3 bg-primary text-on-primary font-bold rounded-lg text-sm hover:bg-primary-container transition-colors">
+                        Download Full Career Dossier
+                    </button>
+</div>
+</div>
+</div>
+<!-- Signature Action Banner -->
+<div class="fixed bottom-8 left-[calc(18rem+2rem)] right-8 h-20 rounded-2xl bg-gradient-to-r from-primary to-primary-container p-1 shadow-2xl z-40">
+<div class="bg-primary/10 w-full h-full rounded-[0.875rem] backdrop-blur-md flex items-center justify-between px-10">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">lightbulb</span>
+</div>
+<p class="text-on-primary font-headline font-semibold">Ready to refine Alex's personalized learning path for Q3?</p>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-2 bg-transparent text-on-primary font-bold border-2 border-on-primary/30 rounded-lg hover:bg-white/10 transition-colors text-sm">
+                        View Analytics
+                    </button>
+<button class="px-8 py-2 bg-surface-container-lowest text-primary font-bold rounded-lg hover:shadow-lg transition-all text-sm">
+                        Apply Adjustments
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

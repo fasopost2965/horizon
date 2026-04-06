@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Horizon - Tableau de bord enseignant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#dd3739",
+                    "on-tertiary-container": "#150001",
+                    "on-secondary-fixed-variant": "#783200",
+                    "surface-container": "#eceef0",
+                    "primary-fixed": "#d8e2ff",
+                    "secondary": "#9d4300",
+                    "on-primary": "#ffffff",
+                    "on-background": "#191c1e",
+                    "on-primary-fixed-variant": "#004395",
+                    "secondary-container": "#fd761a",
+                    "on-primary-fixed": "#001a42",
+                    "background": "#f7f9fb",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#ffb690",
+                    "primary-fixed-dim": "#adc6ff",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#c1c6d6",
+                    "surface": "#f7f9fb",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-variant": "#e0e3e5",
+                    "tertiary-fixed-dim": "#ffb3ad",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f7f9fb",
+                    "surface-tint": "#005ac2",
+                    "on-error": "#ffffff",
+                    "primary": "#005ac2",
+                    "on-tertiary-fixed": "#410004",
+                    "on-primary-container": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#d8dadc",
+                    "inverse-primary": "#adc6ff",
+                    "on-tertiary": "#ffffff",
+                    "outline": "#727785",
+                    "tertiary": "#b91a24",
+                    "secondary-fixed": "#ffdbca",
+                    "on-tertiary-fixed-variant": "#930013",
+                    "on-surface": "#191c1e",
+                    "inverse-surface": "#2d3133",
+                    "inverse-on-surface": "#eff1f3",
+                    "tertiary-fixed": "#ffdad7",
+                    "primary-container": "#2573e6",
+                    "on-secondary-container": "#5c2400",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-secondary-fixed": "#341100",
+                    "surface-container-low": "#f2f4f6",
+                    "on-surface-variant": "#414754"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); }
+        .ambient-shadow { box-shadow: 0 12px 32px -4px rgba(25, 28, 30, 0.06); }
+        .signature-gradient { background: linear-gradient(135deg, #005ac2 0%, #2573e6 100%); }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar (Execution from JSON) -->
+<nav class="h-screen w-64 fixed left-0 top-0 bg-slate-100 dark:bg-slate-900 flex flex-col py-6 px-4 z-50">
+<div class="flex items-center gap-3 mb-10 px-2">
+<span class="text-2xl font-bold text-blue-700 dark:text-blue-400 tracking-tight">Horizon</span>
+</div>
+<div class="space-y-1 flex-grow">
+<!-- Active: Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 text-blue-700 dark:text-blue-400 font-semibold border-r-4 border-blue-700 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label text-sm">Classes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label text-sm">Student Profiles</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">visibility</span>
+<span class="font-label text-sm">Observations</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">build</span>
+<span class="font-label text-sm">Tools</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="font-label text-sm">Communication</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-label text-sm">Reports</span>
+</a>
+</div>
+<div class="mt-auto p-4 bg-surface-container-high rounded-xl flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed overflow-hidden">
+<img alt="ACHRAF" data-alt="professional portrait of a male teacher in a bright modern classroom environment with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkG4MnHSJQ7_wREniiJNluRutafGF-mAXSghSTaQWY2Ipl9eIajB2nwKuO3aUlbvwYJJ5P6-VgBB2UO-L-OxlTyxSoI_2WDeLqiePVuDIxNUbwDDTUHlU6eQiKV5UDBkCvjehXCCZNFkQwBFUJuq0ZTY4Me7G7xwdqsj3M-KvlS4ZXh13-5wvOScRFxKHC7OAUyHVj0tN9Ts6nkx5XgTU7MevAdgR4o_yVjWdZk9xFREyIKcf8HEjFvVAquXPWIe6J6P4MIXBdrQ"/>
+</div>
+<div class="overflow-hidden">
+<p class="text-xs font-bold text-on-surface truncate">ACHRAF</p>
+<p class="text-[10px] text-on-surface-variant">Professeur Principal</p>
+</div>
+</div>
+</nav>
+<!-- TopNavBar (Execution from JSON) -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-40 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md flex justify-between items-center h-16 px-8">
+<h2 class="text-xl font-black text-blue-700 dark:text-blue-400 font-headline">Horizon</h2>
+<div class="flex items-center gap-6">
+<div class="relative flex items-center">
+<input class="bg-surface-container-low border-none rounded-full py-2 pl-4 pr-10 text-sm focus:ring-2 focus:ring-primary w-64 transition-all" placeholder="Rechercher..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 text-on-surface-variant text-lg">search</span>
+</div>
+<button class="relative text-slate-600 dark:text-slate-400 hover:text-blue-600 transition-opacity">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-tertiary rounded-full"></span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 pb-12 px-8 min-h-screen">
+<!-- Welcome Section -->
+<header class="mb-12">
+<h1 class="text-5xl font-extrabold text-on-surface tracking-tight mb-2">Bonjour, ACHRAF!</h1>
+<p class="text-on-surface-variant font-body">Voici un aperçu de vos activités pédagogiques aujourd'hui.</p>
+</header>
+<!-- Top-Level Metrics (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="bg-surface-container-lowest p-8 rounded-xl ambient-shadow flex flex-col justify-between border-t-4 border-primary">
+<span class="material-symbols-outlined text-primary mb-4 text-3xl">school</span>
+<div>
+<p class="text-on-surface-variant text-sm font-label uppercase tracking-widest mb-1">Mes classes</p>
+<p class="text-6xl font-extrabold text-on-surface leading-none">3</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl ambient-shadow flex flex-col justify-between border-t-4 border-secondary">
+<span class="material-symbols-outlined text-secondary mb-4 text-3xl">task_alt</span>
+<div>
+<p class="text-on-surface-variant text-sm font-label uppercase tracking-widest mb-1">Tests complétés</p>
+<p class="text-6xl font-extrabold text-on-surface leading-none">85%</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl ambient-shadow flex flex-col justify-between border-t-4 border-tertiary">
+<span class="material-symbols-outlined text-tertiary mb-4 text-3xl">assignment_late</span>
+<div>
+<p class="text-on-surface-variant text-sm font-label uppercase tracking-widest mb-1">À faire</p>
+<p class="text-6xl font-extrabold text-on-surface leading-none">3</p>
+</div>
+</div>
+</div>
+<!-- Main Analytics Section (Asymmetric Grid) -->
+<section class="grid grid-cols-1 lg:grid-cols-5 gap-8 mb-12">
+<div class="lg:col-span-3 bg-surface-container-lowest p-8 rounded-xl ambient-shadow">
+<div class="flex justify-between items-end mb-10">
+<div>
+<h2 class="text-2xl font-bold text-on-surface mb-1">Aperçu des classes</h2>
+<p class="text-on-surface-variant text-sm">Progression temporelle des tests (Septembre - Avril)</p>
+</div>
+<button class="text-primary text-sm font-semibold flex items-center gap-1">Détails <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+</div>
+<!-- Mockup Line Chart -->
+<div class="relative h-64 w-full flex items-end justify-between gap-2 px-2">
+<div class="flex-1 bg-primary/10 rounded-t-lg relative group h-[40%]" title="Sept">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-on-surface text-white text-[10px] px-2 py-1 rounded">40%</div>
+</div>
+<div class="flex-1 bg-primary/20 rounded-t-lg relative group h-[55%]" title="Oct">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-on-surface text-white text-[10px] px-2 py-1 rounded">55%</div>
+</div>
+<div class="flex-1 bg-primary/30 rounded-t-lg relative group h-[45%]" title="Nov"></div>
+<div class="flex-1 bg-primary/40 rounded-t-lg relative group h-[60%]" title="Dec"></div>
+<div class="flex-1 bg-primary/50 rounded-t-lg relative group h-[75%]" title="Jan"></div>
+<div class="flex-1 bg-primary/70 rounded-t-lg relative group h-[65%]" title="Fev"></div>
+<div class="flex-1 bg-primary/85 rounded-t-lg relative group h-[80%]" title="Mar"></div>
+<div class="flex-1 bg-primary rounded-t-lg relative group h-[95%]" title="Avr"></div>
+</div>
+<div class="flex justify-between mt-4 text-[10px] text-on-surface-variant font-medium">
+<span>SEPT</span><span>OCT</span><span>NOV</span><span>DEC</span><span>JAN</span><span>FEV</span><span>MAR</span><span>AVR</span>
+</div>
+</div>
+<div class="lg:col-span-2 bg-surface-container-lowest p-8 rounded-xl ambient-shadow flex flex-col">
+<h3 class="text-xl font-bold text-on-surface mb-6">Distribution des intelligences</h3>
+<!-- Donut Chart Illustration -->
+<div class="flex-grow flex items-center justify-center relative py-6">
+<div class="w-48 h-48 rounded-full border-[18px] border-primary flex items-center justify-center relative">
+<div class="absolute w-full h-full rounded-full border-[18px] border-secondary border-t-transparent border-l-transparent border-r-transparent rotate-[30deg]"></div>
+<div class="absolute w-full h-full rounded-full border-[18px] border-tertiary border-t-transparent border-l-transparent border-b-transparent -rotate-45"></div>
+<div class="text-center">
+<p class="text-3xl font-bold">120</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Élèves total</p>
+</div>
+</div>
+</div>
+<div class="space-y-3 mt-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-sm text-on-surface-variant">Verbale-linguistique</span>
+</div>
+<span class="text-sm font-bold">45%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="text-sm text-on-surface-variant">Logique-mathématique</span>
+</div>
+<span class="text-sm font-bold">30%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-tertiary"></span>
+<span class="text-sm text-on-surface-variant">Autres</span>
+</div>
+<span class="text-sm font-bold">25%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Detail Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+<!-- Tasks Column -->
+<div class="bg-surface-container-low p-8 rounded-xl">
+<h3 class="text-xl font-bold text-on-surface mb-6">Tâches à venir</h3>
+<div class="space-y-4">
+<div class="bg-surface-container-lowest p-5 rounded-xl ambient-shadow flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="bg-tertiary/10 p-2 rounded-lg">
+<span class="material-symbols-outlined text-tertiary">priority_high</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Evaluations trimestrielles</h4>
+<p class="text-xs text-on-surface-variant">Deadline: Dans 2 jours</p>
+</div>
+</div>
+<span class="bg-tertiary-container text-on-tertiary-container text-[10px] font-bold px-3 py-1 rounded-full">URGENT</span>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl ambient-shadow flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="bg-secondary/10 p-2 rounded-lg">
+<span class="material-symbols-outlined text-secondary">groups</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Conseil de classe</h4>
+<p class="text-xs text-on-surface-variant">Prévu le 15 Mai, 14:00</p>
+</div>
+</div>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-3 py-1 rounded-full">PLANIFIÉ</span>
+</div>
+</div>
+</div>
+<!-- Focus Column -->
+<div class="bg-surface-container-low p-8 rounded-xl">
+<h3 class="text-xl font-bold text-on-surface mb-6">Élèves nécessitant attention</h3>
+<div class="space-y-4">
+<div class="bg-surface-container-lowest p-5 rounded-xl ambient-shadow flex items-center gap-4">
+<img alt="Sophie Martin" class="w-12 h-12 rounded-full object-cover" data-alt="portrait of a young student girl with pigtails smiling softly in a school hallway" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzM763I-oLC63t2zJ87dd6uodyif9ZdTG-Lbfvjd_ortHR-tn6cXhNuGoyhSEc4ufFnfB2ZtrYUzO0cCAEqr7o6QtqzIdUItzNtBAACVulsyFoEbAE7v5SFmmxGrqMzj7WZuTCgkSnmagDTvUFapd6M_O6vqHjnU2ldsDLgKc95yAnz8CuTW9UU_Hya_YHqin5ZdWc58pkZTbqTdCqGEZssJeVEaEUzSjkS4z4YNF2gggzZGr4ffOQHKoT0_oap_YKFmFulTlarQ"/>
+<div class="flex-grow">
+<h4 class="font-bold text-on-surface">Sophie Martin</h4>
+<p class="text-xs text-on-surface-variant">Baisse de participation (Test -15%)</p>
+</div>
+<button class="bg-surface-container-low p-2 rounded-lg hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-primary">mail</span>
+</button>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl ambient-shadow flex items-center gap-4">
+<img alt="Lucas Bernard" class="w-12 h-12 rounded-full object-cover" data-alt="profile photo of a young teenage boy with short brown hair wearing a blue hoodie in a bright outdoor setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANXV1828_dPUp3Bk03mTthAtDPpOm3EAsaI9tsdmqu9nB_JWuK2j5Az6AMQvpJCErCMQLv_K5Ml4K9rGS_xxLWqp3pom7B26hWepxNOl1hjkPXt8M47G7sTJnsxqmTK9h3lpzU3o-xS6oitB0UPgPN-ant37S7MhEgjRXF6KP8_cZ76KaE8bCTPS3KCdM1XOVrrhRQadtwt9hQovhAiGOYD6VcFJKDZtw40WTorV9HeBgzA0nlDZkNRCFaAjw705w7Kk717TDgvA"/>
+<div class="flex-grow">
+<h4 class="font-bold text-on-surface">Lucas Bernard</h4>
+<p class="text-xs text-on-surface-variant">Difficultés en mathématiques</p>
+</div>
+<button class="bg-surface-container-low p-2 rounded-lg hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-primary">mail</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Signature Action Banner -->
+<section class="signature-gradient rounded-3xl p-10 relative overflow-hidden">
+<div class="relative z-10">
+<h2 class="text-white text-3xl font-extrabold mb-8">Outils pédagogiques</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<a class="bg-surface-container-lowest rounded-xl p-6 hover:scale-105 transition-transform group" href="#">
+<span class="material-symbols-outlined text-primary text-3xl mb-4">description</span>
+<h4 class="font-bold text-on-surface text-sm mb-2">Fiches pédagogiques</h4>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">Accédez à plus de 500 ressources éditables.</p>
+</a>
+<a class="bg-surface-container-lowest rounded-xl p-6 hover:scale-105 transition-transform group" href="#">
+<span class="material-symbols-outlined text-primary text-3xl mb-4">psychology</span>
+<h4 class="font-bold text-on-surface text-sm mb-2">Activités par intelligence</h4>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">Exercices personnalisés selon les profils.</p>
+</a>
+<a class="bg-surface-container-lowest rounded-xl p-6 hover:scale-105 transition-transform group" href="#">
+<span class="material-symbols-outlined text-primary text-3xl mb-4">explore</span>
+<h4 class="font-bold text-on-surface text-sm mb-2">Ressources d'orientation</h4>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">Accompagnez vos élèves vers leur futur.</p>
+</a>
+<a class="bg-surface-container-lowest rounded-xl p-6 hover:scale-105 transition-transform group" href="#">
+<span class="material-symbols-outlined text-primary text-3xl mb-4">analytics</span>
+<h4 class="font-bold text-on-surface text-sm mb-2">Modèles de rapport</h4>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">Générez des bilans détaillés en un clic.</p>
+</a>
+</div>
+</div>
+<!-- Decorative circle -->
+<div class="absolute -right-20 -bottom-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+</section>
+</main>
+</body></html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Horizon | Pedagogical Resource Library</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f7f9fb",
+                        "secondary-fixed": "#ffdbca",
+                        "on-tertiary-container": "#150001",
+                        "on-primary-fixed-variant": "#004395",
+                        "secondary": "#9d4300",
+                        "surface-container": "#eceef0",
+                        "primary": "#005ac2",
+                        "on-secondary-fixed-variant": "#783200",
+                        "on-primary": "#ffffff",
+                        "outline": "#727785",
+                        "background": "#f7f9fb",
+                        "surface-dim": "#d8dadc",
+                        "surface-variant": "#e0e3e5",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#c1c6d6",
+                        "on-secondary-container": "#5c2400",
+                        "on-surface-variant": "#414754",
+                        "surface": "#f7f9fb",
+                        "primary-fixed": "#d8e2ff",
+                        "inverse-surface": "#2d3133",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#410004",
+                        "tertiary-container": "#dd3739",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#ffb690",
+                        "secondary-container": "#fd761a",
+                        "surface-container-high": "#e6e8ea",
+                        "primary-fixed-dim": "#adc6ff",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-primary-container": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#ffdad7",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#adc6ff",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "error": "#ba1a1a",
+                        "primary-container": "#2573e6",
+                        "surface-tint": "#005ac2",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "on-secondary-fixed": "#341100",
+                        "tertiary": "#b91a24",
+                        "on-surface": "#191c1e",
+                        "on-primary-fixed": "#001a42",
+                        "on-background": "#191c1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface">
+<!-- TopNavBar (JSON Mapping) -->
+<nav class="fixed top-0 w-full z-50 bg-slate-50 dark:bg-slate-900 shadow-sm flex justify-between items-center px-6 py-3 w-full font-['Plus_Jakarta_Sans'] font-semibold">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-bold text-blue-700 dark:text-blue-400 tracking-tight">Horizon</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-blue-700 dark:text-blue-400 border-b-2 border-blue-700 py-1" href="#">Resources</a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors px-2 py-1 rounded" href="#">Observations</a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors px-2 py-1 rounded" href="#">Inbox</a>
+</div>
+</div>
+<div class="flex-1 max-w-xl px-8">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container border-none rounded-xl focus:ring-2 focus:ring-primary text-sm transition-all" placeholder="Search resources..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-full transition-colors active:scale-95 duration-200" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-full transition-colors active:scale-95 duration-200" data-icon="help_outline">help_outline</button>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="close-up portrait of a professional educator smiling with a clean minimalist background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkWFTq2vxRmDqR8IgsbF8042KjSpaZsTiyLAMVT96BygcOnkgJocON3j4Z75exs2uexGEt1xpjEs5XiBMjnW-qLQECga5EznPToToOHNbx5I1eAN94Xsmii5yHPw9hyW3RDUNB7t7oRI26SVfaWncOT3PuTWkpOQDKGPOuDPrweuRx7qrLEemuxTv-uGusZJQxOekOtXGsLO-BR6vxD0VMNmj8ZliPWWIy3Vo8W_ZF0XzgxiraLrr8askWmcZ6SiQ2RQ67y_bEDQ"/>
+</div>
+</div>
+</nav>
+<div class="flex pt-16 min-h-screen">
+<!-- SideNavBar (JSON Mapping) -->
+<aside class="hidden lg:flex flex-col h-[calc(100vh-64px)] w-64 fixed left-0 top-16 bg-slate-50 dark:bg-slate-900 p-4 border-r border-slate-200/50 dark:border-slate-800/50 z-40">
+<div class="mb-8">
+<h2 class="text-xl font-black text-blue-700 dark:text-blue-400">Horizon</h2>
+<p class="text-xs text-on-surface-variant uppercase tracking-widest font-bold">Pedagogical Workspace</p>
+</div>
+<div class="space-y-1 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 ease-in-out font-medium rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span>Observations</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-bold rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+<span>Resources</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 ease-in-out font-medium rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span>Inbox</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 ease-in-out font-medium rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+<span>FAQ</span>
+</a>
+</div>
+<!-- Sidebar Filters -->
+<div class="mt-8 pt-8 border-t border-outline-variant/20">
+<h3 class="px-4 text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-4">Categories</h3>
+<div class="space-y-4 px-4">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded-sm border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm text-on-surface group-hover:text-primary transition-colors">Orientation</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded-sm border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm text-on-surface group-hover:text-primary transition-colors">Mathématiques</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded-sm border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm text-on-surface group-hover:text-primary transition-colors">Soft Skills</span>
+</label>
+</div>
+<h3 class="px-4 text-xs font-bold text-on-surface-variant uppercase tracking-widest mt-8 mb-4">Resource Type</h3>
+<div class="space-y-4 px-4">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded-sm border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm text-on-surface group-hover:text-primary transition-colors">PDF Documents</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded-sm border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm text-on-surface group-hover:text-primary transition-colors">Video Lessons</span>
+</label>
+</div>
+</div>
+<button class="mt-auto bg-primary text-on-primary py-3 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-primary-container transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-xl">add</span>
+                Create Observation
+            </button>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 lg:ml-64 p-8 bg-background">
+<div class="max-w-7xl mx-auto">
+<header class="mb-10">
+<h1 class="text-4xl font-headline font-extrabold text-on-surface tracking-tight mb-2">Resource Library</h1>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="text-sm">Browsing 128 verified pedagogical assets for educators</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-sm font-semibold text-secondary">New content added today</span>
+</div>
+</header>
+<!-- Bento Grid Layout for Resources -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+<!-- Resource Card 1: Interactive Tool -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden hover:shadow-[0_12px_32px_-4px_rgba(25,28,30,0.06)] transition-all flex flex-col">
+<div class="relative aspect-video overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Modern digital interface with glowing blue icons representing interactive data visualization and education tools" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM6x2G8z7PHON5oLLNEZnNAfqZezLeBYiD98uX5lwN39ZdTlVYftcaw8JPHeOuLW9duwbRqtd0vgz2n7YFY0lM_n74ABsBX6XCv96gLQOtf9QdpX5Dsz--nfgJbaE3jFU84HiajYa-vR3edap6bBBKioBOZScqD-_KoEmUrZ5BqvdUt4lWY15ZO1sAvMX_NB0TrThNYqvz65GC42VZOZiVwrHAow1Lhmmt6np6V57NoFTTFm5Apq8RCwNzP5tnrsDt2idNR3gRkA"/>
+<div class="absolute top-4 left-4 bg-primary/90 text-on-primary text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full glass-effect">
+                                Interactive Tool
+                            </div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-headline font-bold text-on-surface leading-tight">Digital Math Sandbox v2.0</h3>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">open_in_new</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">An immersive environment for visualizing complex geometric transformations and algebraic equations.</p>
+<div class="mt-auto pt-6 flex items-center justify-between border-t border-outline-variant/10">
+<span class="text-xs font-semibold text-on-surface-variant uppercase">Mathématiques</span>
+<button class="px-4 py-2 bg-surface-container-low hover:bg-primary-fixed text-primary font-bold text-xs rounded-lg transition-colors">Launch App</button>
+</div>
+</div>
+</article>
+<!-- Resource Card 2: PDF -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden hover:shadow-[0_12px_32px_-4px_rgba(25,28,30,0.06)] transition-all flex flex-col">
+<div class="relative aspect-video overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close up of an open educational textbook on a clean white desk with soft natural sunlight and minimalist stationery" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKTmoNwVCm7P2fTVnCCA4CXZ1zPdLXqwSnwnWWuy5R9X82mTFAlVzkJE6Rg67BH1oGl2-Xg4PHvBwN-bI6hpPMTtbaRRb7Im6Dm9gSBi8Q44U8XDE-v9iXchup0AStYGiFjYgK1syKYw62DlRBhc4-molDA5a6F2j5pt_THqxP3l9BxsDTt8Nhq6Hkduf92bYzs0HKw6MeNF-lkq2kXg10aoUnxZB3wJXinW7ET0EetD8DDXe1NGWkSDmJWWkaNmFi3tJj9w01tQ"/>
+<div class="absolute top-4 left-4 bg-secondary/90 text-on-secondary text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full glass-effect">
+                                PDF Document
+                            </div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-headline font-bold text-on-surface leading-tight">Soft Skills: The 2024 Educator's Guide</h3>
+<span class="material-symbols-outlined text-outline group-hover:text-secondary transition-colors">download</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Comprehensive framework for integrating emotional intelligence and collaboration into classroom routines.</p>
+<div class="mt-auto pt-6 flex items-center justify-between border-t border-outline-variant/10">
+<span class="text-xs font-semibold text-on-surface-variant uppercase">Soft Skills</span>
+<button class="px-4 py-2 bg-secondary-container/10 hover:bg-secondary-fixed text-secondary font-bold text-xs rounded-lg transition-colors">Download PDF</button>
+</div>
+</div>
+</article>
+<!-- Resource Card 3: Video -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden hover:shadow-[0_12px_32px_-4px_rgba(25,28,30,0.06)] transition-all flex flex-col">
+<div class="relative aspect-video overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Group of diverse students working together in a bright modern library with large windows and warm sunset lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcsiZltKNvmI6IvneqyOIPlxzVcKjdPGYdUJmLEd7F1lEywnR0V1-os9_Q02qmMsI6Vl81A9pCP94aJmXhSjMQ48uOYG_g1mzdrxNsjceve0pBEw-eq6EjocbxYlzGdHE4B5cffHxbeUhhxTO58M-Ov0JrxuA1uVrtyWrhxoLXfHgfPYVL1Jj6lVq394elLXWEHQ9Lycoy2RbneNHewUDBvZXcBjnl6R6LkeAHqA8NIEDwxf1MFVdbwJ8Wt06YPMicmQD6IX06uw"/>
+<div class="absolute top-4 left-4 bg-tertiary/90 text-on-tertiary text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full glass-effect">
+                                Video Lesson
+                            </div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="w-16 h-16 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-2xl">
+<span class="material-symbols-outlined text-tertiary text-4xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-headline font-bold text-on-surface leading-tight">Career Path Orientation: Key Strategies</h3>
+<span class="material-symbols-outlined text-outline group-hover:text-tertiary transition-colors">play_circle</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">A 15-minute breakdown of effective student counseling for post-graduate career paths.</p>
+<div class="mt-auto pt-6 flex items-center justify-between border-t border-outline-variant/10">
+<span class="text-xs font-semibold text-on-surface-variant uppercase">Orientation</span>
+<button class="px-4 py-2 bg-tertiary-container/10 hover:bg-tertiary-fixed text-tertiary font-bold text-xs rounded-lg transition-colors">Watch Video</button>
+</div>
+</div>
+</article>
+<!-- Resource Card 4: Interactive -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden hover:shadow-[0_12px_32px_-4px_rgba(25,28,30,0.06)] transition-all flex flex-col">
+<div class="relative aspect-video overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Macro photo of colored chalk on a blackboard forming intricate mathematical diagrams with soft bokeh effect" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2ySwhy1yfH5Vhwc43t4hZkwfEY2hnuCp_elWYuQA9nUyWB-k92Y252iHgUAr6EB801eY_hAq-1Z1GokLm0-BrJn-t1qEGq2IcziHhTWd1rhd31Zss7PDaC6v53iEjp3J7jKF4m1tQKoFNr0IqvA8908i2PSWhSVfRyRtQokfkglhntBQnPax0UkvWIUqiPEUDt2tqrmmwsbn477BTnM9GCfgkTPCpqDR_pk6OpP5avdwG0jOOT5Mmqi97lkJdmCbDJuqBLnUUvw"/>
+<div class="absolute top-4 left-4 bg-primary/90 text-on-primary text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full glass-effect">
+                                Interactive Tool
+                            </div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-headline font-bold text-on-surface leading-tight">Probability Simulator Pro</h3>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">open_in_new</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Run millions of Monte Carlo simulations to teach statistical concepts through active experimentation.</p>
+<div class="mt-auto pt-6 flex items-center justify-between border-t border-outline-variant/10">
+<span class="text-xs font-semibold text-on-surface-variant uppercase">Mathématiques</span>
+<button class="px-4 py-2 bg-surface-container-low hover:bg-primary-fixed text-primary font-bold text-xs rounded-lg transition-colors">Launch Tool</button>
+</div>
+</div>
+</article>
+<!-- Feature Card (Asymmetric Layout) -->
+<article class="group md:col-span-2 bg-gradient-to-br from-primary to-primary-container rounded-xl overflow-hidden p-8 flex flex-col md:flex-row items-center gap-8 relative">
+<div class="flex-1 z-10">
+<div class="inline-block px-3 py-1 bg-white/20 rounded-full text-white text-[10px] font-bold uppercase tracking-widest mb-4">Curated Collection</div>
+<h2 class="text-3xl font-headline font-extrabold text-on-primary mb-4 leading-tight">Mastering Remote Pedagogy 2024 Edition</h2>
+<p class="text-primary-fixed text-base mb-6 max-w-lg">Unlock the ultimate collection of resources designed specifically for hybrid learning environments. Includes 15 videos, 8 interactive modules, and 12 printable guides.</p>
+<button class="bg-surface-container-lowest text-primary px-6 py-3 rounded-xl font-bold hover:shadow-xl transition-all flex items-center gap-2">
+<span class="material-symbols-outlined">auto_stories</span>
+                                View Full Collection
+                            </button>
+</div>
+<div class="w-full md:w-1/3 aspect-square rounded-xl overflow-hidden shadow-2xl z-10">
+<img class="w-full h-full object-cover" data-alt="Minimalist top view of a person using a tablet and laptop in a high-end designer office workspace with clean lines and soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8Kty8PSYqG70Z7LaC--mWzvSDXeiWwnuTNLIsmX9Fw7cTZvyn41FzNbv7Tq-Mxl5FsTw85kYcq6ZI7I2WGz8mZ4v0xi5G_fhqMpC2Zv-aApaTFX0lUgLWfYRP5SLmMoEeY2NY9NEZJXjlL6g7coG9DOMfKWCTMoEoeY8bIQUuOKcibiWjFpImaKRBsZ9A0VZleR7sgAWqhK5B_Pf1Nz7FMqolfnBKPf3yymwzdWSIzTnvVgpdrnqn0X1vUsv4o7yHR75xovTSGg"/>
+</div>
+<!-- Abstract Texture -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+</article>
+</div>
+<!-- Load More / Pagination -->
+<div class="mt-16 flex justify-center">
+<button class="group flex flex-col items-center gap-3">
+<span class="text-sm font-bold text-on-surface-variant group-hover:text-primary transition-colors">Show more resources</span>
+<div class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center group-hover:border-primary group-hover:bg-primary-fixed/30 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">expand_more</span>
+</div>
+</button>
+</div>
+</div>
+</main>
+</div>
+<!-- Signature Action Banner -->
+<section class="fixed bottom-0 left-0 right-0 z-50 p-4 lg:pl-68 lg:pr-4">
+<div class="max-w-7xl mx-auto bg-gradient-to-r from-primary to-primary-container p-4 rounded-xl shadow-2xl flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div>
+<h4 class="text-on-primary font-bold text-sm">Need a custom resource?</h4>
+<p class="text-primary-fixed text-xs">Request specific content from our pedagogical engineering team.</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="bg-surface-container-lowest text-primary px-5 py-2 rounded-lg font-bold text-xs hover:bg-opacity-90 transition-all">Submit Request</button>
+<button class="text-on-primary font-bold text-xs px-4 py-2 hover:bg-white/10 rounded-lg transition-all">Dismiss</button>
+</div>
+</div>
+</section>
+</body></html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Horizon | Messages</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f7f9fb",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "outline": "#727785",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e6e8ea",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-background": "#191c1e",
+                        "surface-tint": "#005ac2",
+                        "outline-variant": "#c1c6d6",
+                        "tertiary-container": "#dd3739",
+                        "inverse-primary": "#adc6ff",
+                        "on-tertiary-fixed": "#410004",
+                        "surface-variant": "#e0e3e5",
+                        "on-surface-variant": "#414754",
+                        "inverse-surface": "#2d3133",
+                        "secondary-container": "#fd761a",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-fixed-dim": "#adc6ff",
+                        "surface-container": "#eceef0",
+                        "primary-fixed": "#d8e2ff",
+                        "on-tertiary-container": "#150001",
+                        "secondary": "#9d4300",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#ffdbca",
+                        "tertiary": "#b91a24",
+                        "on-secondary-fixed-variant": "#783200",
+                        "on-secondary-fixed": "#341100",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "tertiary-fixed": "#ffdad7",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-bright": "#f7f9fb",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d8dadc",
+                        "on-primary-fixed-variant": "#004395",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#001a42",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#ffb690",
+                        "primary-container": "#2573e6",
+                        "on-secondary-container": "#5c2400",
+                        "surface": "#f7f9fb",
+                        "primary": "#005ac2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .message-gradient {
+            background: linear-gradient(135deg, #005ac2 0%, #2573e6 100%);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        h1, h2, h3, .brand-font {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Desktop Side Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-50 dark:bg-slate-950 flex flex-col h-full p-4 space-y-2 hidden md:flex z-50">
+<div class="px-2 py-4 mb-6">
+<h1 class="text-xl font-black text-blue-800 dark:text-blue-300">Horizon</h1>
+<p class="text-xs text-on-surface-variant font-medium">Cognitive Gallery</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-transform duration-200 font-['Plus_Jakarta_Sans'] font-medium text-sm" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-transform duration-200 font-['Plus_Jakarta_Sans'] font-medium text-sm" href="#">
+<span class="material-symbols-outlined mr-3">calendar_month</span>
+                Calendar
+            </a>
+<!-- Active Tab: Messages -->
+<a class="flex items-center px-4 py-3 bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-300 rounded-lg shadow-sm font-bold font-['Plus_Jakarta_Sans'] text-sm active:scale-98 transition-all" href="#">
+<span class="material-symbols-outlined mr-3" style="font-variation-settings: 'FILL' 1;">mail</span>
+                Messages
+            </a>
+<a class="flex items-center px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-transform duration-200 font-['Plus_Jakarta_Sans'] font-medium text-sm" href="#">
+<span class="material-symbols-outlined mr-3">insights</span>
+                Analytics
+            </a>
+<a class="flex items-center px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-transform duration-200 font-['Plus_Jakarta_Sans'] font-medium text-sm" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant/10 space-y-1">
+<button class="w-full message-gradient text-white font-bold py-3 px-4 rounded-xl shadow-lg flex items-center justify-center gap-2 hover:opacity-90 transition-opacity mb-4">
+<span class="material-symbols-outlined">add</span>
+                New Insight
+            </button>
+<a class="flex items-center px-4 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 text-sm" href="#">
+<span class="material-symbols-outlined mr-3">help_outline</span>
+                Help
+            </a>
+<a class="flex items-center px-4 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 text-sm" href="#">
+<span class="material-symbols-outlined mr-3">logout</span>
+                Sign Out
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-64 min-h-screen flex flex-col relative">
+<!-- Top Navbar -->
+<header class="fixed top-0 right-0 left-0 md:left-64 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl shadow-sm px-6 py-3 flex justify-between items-center font-['Plus_Jakarta_Sans'] font-semibold">
+<div class="flex items-center gap-4">
+<div class="relative max-w-md hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-full text-sm focus:ring-2 focus:ring-primary w-64 lg:w-96 transition-all" placeholder="Search conversations..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 rounded-full hover:bg-slate-100/50 transition-colors text-outline">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-slate-100/50 transition-colors text-outline">
+<span class="material-symbols-outlined">inbox</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden ml-2 ring-2 ring-primary-fixed">
+<img class="h-full w-full object-cover" data-alt="Professional headshot of a female administrator with a friendly expression in a modern office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAt7miqE2mr4gLQsiqMgz5v-sib0IADE2c3nEnwhDb8J1eVQPjnbx6ThCOIPNQgxNMm83KuuifDPIsfi7-CM5SNksnPZk8bzF1IM-VOhj2qRosHVUwITfyLC7rvnMvC6ShiHEw2oRLcCWNCjEPwZYkVp29RFYccNiZzHZuIEzVh3zr6nbZvfOGy5BZs7ln8naUOeym_7eUIQJVZtnDeO1-NevSGEqfVrKEgzYpqhrHTzOo8lWCrbIdpv6eBOMjodqKUHG2ipdAx5w"/>
+</div>
+</div>
+</header>
+<!-- Messaging Split-View Layout -->
+<div class="mt-16 flex flex-1 overflow-hidden h-[calc(100vh-64px)]">
+<!-- Conversation List -->
+<div class="w-full md:w-80 lg:w-96 bg-surface-container-low flex flex-col border-r border-transparent">
+<div class="p-6">
+<div class="flex justify-between items-end mb-6">
+<h2 class="text-2xl font-extrabold tracking-tight text-on-surface">Inbox</h2>
+<span class="text-xs font-bold text-primary px-2 py-1 bg-primary-fixed rounded-md">12 New</span>
+</div>
+<!-- Role Filters -->
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+<button class="px-4 py-2 rounded-full bg-primary text-on-primary text-xs font-bold whitespace-nowrap">All</button>
+<button class="px-4 py-2 rounded-full bg-white text-on-surface-variant text-xs font-semibold whitespace-nowrap shadow-sm hover:bg-slate-50">Teachers</button>
+<button class="px-4 py-2 rounded-full bg-white text-on-surface-variant text-xs font-semibold whitespace-nowrap shadow-sm hover:bg-slate-50">Parents</button>
+<button class="px-4 py-2 rounded-full bg-white text-on-surface-variant text-xs font-semibold whitespace-nowrap shadow-sm hover:bg-slate-50">Students</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto space-y-0.5 px-3">
+<!-- Active Message -->
+<div class="p-4 bg-white rounded-2xl shadow-sm border-l-4 border-primary flex gap-4 cursor-pointer mb-2">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-xl object-cover" data-alt="Portrait of a male teacher in his 40s wearing glasses and a blue shirt, smiling warmly" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKhoq0ZpsfmA52MAkbiZKXWHH7m7h01_I1qRnd34Kf3CLrTEPdoEW0rIeTd1Ef4TiVO30BFicKQoC-DBcdNoOXMLlicCHxh5diZ94Pl3dD18sO_HkydMHNm4Xp3v3OD9GSWLUrDcyYis7ZGSIpMU_4I8qMAyflLZvl1fRy-D_BkvfbgUDzyCyRBkUeC2RcVNDpqUOVGlWaqhCkcttj9902p68loTz6FlewTzyZyQZl7V6-Nm7KzGJwnGstUyXUUF6r31EQ6tRTXQ"/>
+<span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-green-500 border-2 border-white rounded-full"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-sm text-on-surface truncate">Dr. Julian Vance</h3>
+<span class="text-[10px] text-on-surface-variant font-medium">10:42 AM</span>
+</div>
+<p class="text-xs text-primary font-bold mt-1 truncate">Teacher</p>
+<p class="text-xs text-on-surface-variant truncate mt-0.5 font-medium italic">"The curriculum update for the Cognitive Gallery is..."</p>
+</div>
+</div>
+<!-- Other Messages -->
+<div class="p-4 hover:bg-white/50 rounded-2xl transition-colors flex gap-4 cursor-pointer group">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-xl object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="Young female student with braided hair, bright eyes, and a confident smile against a pastel background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhBMzpCYad023CAUpoT0aw3xqlVqJ1Q4LH5r9zI7XohtcCCfcrf8scwwEMQhmiWy4gx_NbTb3x0SotHnf9miv-LksjOqnY7HxmjQkgrAyTqZdDjvFY_Z6cu4vo14Eul8KwJLbUjlGA_dp4vnEdme1VVmoIhTc618q2hbh-vmzmDnyu86-YPizBQvNQsQ1gVS_FXH6SSGvUzOcXQncZ8Qt3nEiBLssOiFhG98SYAjGyhjvVYqX8WrahI46KdrkekmFzsJBSLG8uLQ"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-sm text-on-surface truncate">Sarah Jenkins</h3>
+<span class="text-[10px] text-on-surface-variant font-medium">Yesterday</span>
+</div>
+<p class="text-xs text-secondary font-bold mt-1 truncate">Student</p>
+<p class="text-xs text-on-surface-variant truncate mt-0.5">I've submitted my latest portfolio entry for review.</p>
+</div>
+</div>
+<div class="p-4 hover:bg-white/50 rounded-2xl transition-colors flex gap-4 cursor-pointer group">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-xl object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="Middle-aged man with salt and pepper beard and friendly eyes, wearing a grey sweater" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoHFoyup5pyeIwZcEQ6mRpaufLeuLdgxjBJk9qa-5r5ptI4tmbcZ0zI35fXjuLj3gvwTYbubxlb5uzy5uPvVHVeRBRquFFPOntCxDGjpOIyHdlRDsGddCqg_G_2GaQcjYKquzylDN9uoulHY4vPTQNyomZXOmwnGaIls_Tyurw1g_6la50TPrh04rkN7Btbd1lIDhRa9sp5cgK2acmeMKAf4jSEiQh9buPgUoq7LCE4vtxyt5oCrwaEMvS-cKLFAIU8rx6cgqPLA"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-sm text-on-surface truncate">Marcus Aurelius (Parent)</h3>
+<span class="text-[10px] text-on-surface-variant font-medium">Monday</span>
+</div>
+<p class="text-xs text-on-tertiary-fixed-variant font-bold mt-1 truncate">Parent</p>
+<p class="text-xs text-on-surface-variant truncate mt-0.5">Thank you for the update on the gallery progress.</p>
+</div>
+</div>
+<div class="p-4 hover:bg-white/50 rounded-2xl transition-colors flex gap-4 cursor-pointer group">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-xl object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="Academic female professor with short white hair and stylish red glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCdam7SurSNLJg_mxcJ8ESkT6rzVkadWQeIggwO1LSqiNWeMj9XKX9pS7J1Dl9zKH_meWpOpQTrrpzKr-IqQX648uJ-5pz7m_EjRTF0SusA3xj4RLRW5fk6-ALvbKIGE6D23SIwdd0FtEoMoCVHpiJpZCdnKVNC9kV5ghB_tpOVuSbQuHenaOC1WwDMpGoKx2sbz_OGs0g2U1LdfOFhIy3hoZgP3lX0VJ2jwqlagPc0tctce-NfqqCNBu94hyTaT3CXFv38_3oTQ"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-sm text-on-surface truncate">Prof. Elara Kael</h3>
+<span class="text-[10px] text-on-surface-variant font-medium">Monday</span>
+</div>
+<p class="text-xs text-primary font-bold mt-1 truncate">Teacher</p>
+<p class="text-xs text-on-surface-variant truncate mt-0.5">We need to finalize the exhibition logic by Friday.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Active Chat Window -->
+<div class="hidden md:flex flex-1 flex-col bg-background relative">
+<!-- Chat Header -->
+<div class="px-8 py-4 bg-white/50 backdrop-blur-md flex items-center justify-between border-b border-outline-variant/10">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-xl overflow-hidden shadow-sm">
+<img class="h-full w-full object-cover" data-alt="Close up portrait of Dr. Julian Vance" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZHC0IDaFd1KXRSGu9ssR3FSVSSCV72_b2-T6HxcfBDCkjg7n2TFK6KG0W_f5BFP4X-l9bDyu71qHnibMGbwh73xfcQniOrg4riT-ifAVmi7WHxcV0b281uPR16y6YAYlSJJxm_GDe1yz-YLlafhIrnXaUH2nx93ywRDzGxh3wwq0dyrlrCE4ERwNqMP6igPPPoGkhaTEt2rkuKJwDTJ7FHGLWCbC2WdGBuCbHCMGLz9MWpke8earLqpQ-jnt-eI02cXOCtq8UOA"/>
+</div>
+<div>
+<h2 class="text-base font-bold text-on-surface">Dr. Julian Vance</h2>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 bg-green-500 rounded-full"></span>
+<span class="text-xs font-medium text-on-surface-variant">Online</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2.5 rounded-xl hover:bg-slate-200 transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">videocam</span>
+</button>
+<button class="p-2.5 rounded-xl hover:bg-slate-200 transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">call</span>
+</button>
+<button class="p-2.5 rounded-xl hover:bg-slate-200 transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Messages Canvas -->
+<div class="flex-1 overflow-y-auto p-8 space-y-6">
+<div class="flex justify-center">
+<span class="text-[10px] font-bold tracking-widest uppercase text-on-surface-variant bg-surface-container-high px-3 py-1 rounded-full">Today, 10:42 AM</span>
+</div>
+<!-- Received Message -->
+<div class="flex items-start gap-4 max-w-2xl">
+<img class="w-8 h-8 rounded-lg mt-1 object-cover" data-alt="Avatar of Dr. Julian Vance" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwDGoBgaytn7lM-W3UmSRnIubEvT0WUluoR46eGwR53yT7eMJ843GkgXRozDDAVjWIdaOTAgw0-g9a52DNYFjjo7pYo2KINyZifJ-jSvTEEI1fp_sJPHdTT8-qJ-fzm_qdvq2JqrT3TMVh0_IZrneg-8DhzhAnLaoBnWYDBCsgoLc3FtCeiAAEpuCVNFDdmHclkQAfbsPbZWc7mA3LWyxH8sO6b3sdOOJTIURfOAwFwUp6pfZx73fqiWBhsR4pAgpi1BWGMlPntw"/>
+<div class="space-y-2">
+<div class="bg-white p-4 rounded-2xl rounded-tl-none shadow-sm text-sm text-on-surface-variant leading-relaxed">
+                                Bonjour, Achraf! I've spent the morning reviewing the new data models for the Cognitive Gallery. The visual hierarchy you suggested for the insights looks exceptional.
+                            </div>
+<div class="bg-white p-4 rounded-2xl shadow-sm text-sm text-on-surface-variant leading-relaxed">
+                                I've attached the curriculum update for next month's exhibition. Could you take a look at the "Reasoning Patterns" section?
+                            </div>
+<div class="flex items-center gap-3 bg-white p-3 rounded-xl border border-outline-variant/30 w-72">
+<div class="w-10 h-10 bg-primary-fixed rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-bold text-on-surface truncate">Curriculum_Update_V2.pdf</p>
+<p class="text-[10px] text-on-surface-variant">4.2 MB • PDF</p>
+</div>
+<button class="text-primary hover:bg-primary-fixed p-1 rounded-md transition-colors">
+<span class="material-symbols-outlined text-sm">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Sent Message -->
+<div class="flex items-start gap-4 max-w-2xl ml-auto flex-row-reverse">
+<div class="w-8 h-8 rounded-lg mt-1 message-gradient flex items-center justify-center text-white font-bold text-[10px]">A</div>
+<div class="space-y-2 flex flex-col items-end">
+<div class="message-gradient p-4 rounded-2xl rounded-tr-none shadow-lg text-sm text-white leading-relaxed">
+                                Merci, Julian! I'm glad you liked the direction. I'm opening the PDF right now. I'll focus on the Reasoning Patterns logic and see how we can map that to the bento grid layouts.
+                            </div>
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] font-bold text-on-surface-variant">11:05 AM</span>
+<span class="material-symbols-outlined text-sm text-primary" style="font-variation-settings: 'FILL' 1;">done_all</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-6 bg-white/50 backdrop-blur-md border-t border-outline-variant/10">
+<div class="max-w-4xl mx-auto flex items-end gap-3">
+<div class="flex-1 bg-white rounded-2xl shadow-sm border border-outline-variant/20 p-2 group focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+<textarea class="w-full border-none focus:ring-0 text-sm py-2 px-3 resize-none bg-transparent placeholder:text-on-surface-variant/50" placeholder="Type a message or attach a file..." rows="1"></textarea>
+<div class="flex items-center justify-between px-2 pt-1">
+<div class="flex gap-1">
+<button class="p-2 rounded-lg hover:bg-slate-100 text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-xl">attach_file</span>
+</button>
+<button class="p-2 rounded-lg hover:bg-slate-100 text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-xl">mood</span>
+</button>
+<button class="p-2 rounded-lg hover:bg-slate-100 text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-xl">image</span>
+</button>
+</div>
+<button class="message-gradient text-white p-2 rounded-xl flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State for Mobile (When no chat selected) -->
+<div class="flex md:hidden flex-1 items-center justify-center p-8 text-center bg-white">
+<div class="max-w-xs">
+<div class="w-20 h-20 bg-primary-fixed text-primary rounded-3xl flex items-center justify-center mx-auto mb-6">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+</div>
+<h2 class="text-xl font-bold text-on-surface mb-2">Select a Conversation</h2>
+<p class="text-sm text-on-surface-variant">Pick a contact from the list to start collaborating in the Cognitive Gallery.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 md:hidden bg-white/90 dark:bg-slate-900/90 backdrop-blur-md z-50 rounded-t-2xl shadow-[0_-4px_20px_rgba(0,0,0,0.05)] border-t border-slate-100 dark:border-slate-800">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:bg-slate-50 dark:active:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-bold font-['Inter'] mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:bg-slate-50 dark:active:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined">event_note</span>
+<span class="text-[10px] font-bold font-['Inter'] mt-1">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-xl px-5 py-1 scale-110 duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+<span class="text-[10px] font-bold font-['Inter'] mt-1">Inbox</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:bg-slate-50 dark:active:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-[10px] font-bold font-['Inter'] mt-1">Stats</span>
+</a>
+</nav>
+</body></html>

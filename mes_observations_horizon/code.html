@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Horizon | Observations Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f7f9fb",
+                        "secondary-fixed": "#ffdbca",
+                        "on-tertiary-container": "#150001",
+                        "on-primary-fixed-variant": "#004395",
+                        "secondary": "#9d4300",
+                        "surface-container": "#eceef0",
+                        "primary": "#005ac2",
+                        "on-secondary-fixed-variant": "#783200",
+                        "on-primary": "#ffffff",
+                        "outline": "#727785",
+                        "background": "#f7f9fb",
+                        "surface-dim": "#d8dadc",
+                        "surface-variant": "#e0e3e5",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#c1c6d6",
+                        "on-secondary-container": "#5c2400",
+                        "on-surface-variant": "#414754",
+                        "surface": "#f7f9fb",
+                        "primary-fixed": "#d8e2ff",
+                        "inverse-surface": "#2d3133",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#410004",
+                        "tertiary-container": "#dd3739",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#ffb690",
+                        "secondary-container": "#fd761a",
+                        "surface-container-high": "#e6e8ea",
+                        "primary-fixed-dim": "#adc6ff",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-primary-container": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#ffdad7",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#adc6ff",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "error": "#ba1a1a",
+                        "primary-container": "#2573e6",
+                        "surface-tint": "#005ac2",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "on-secondary-fixed": "#341100",
+                        "tertiary": "#b91a24",
+                        "on-surface": "#191c1e",
+                        "on-primary-fixed": "#001a42",
+                        "on-background": "#191c1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c1c6d6; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-50 dark:bg-slate-900 flex flex-col h-full p-4 border-r border-slate-200/50 dark:border-slate-800/50 font-['Inter'] text-sm font-medium z-40">
+<div class="mb-8 px-2">
+<h1 class="text-xl font-black text-blue-700 dark:text-blue-400 tracking-tight">Horizon</h1>
+<p class="text-xs text-on-surface-variant/70 uppercase tracking-widest mt-1">Pedagogical Workspace</p>
+</div>
+<nav class="space-y-1 flex-grow">
+<a class="flex items-center gap-3 px-3 py-2.5 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-bold rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+                Observations
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+                Resources
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                Inbox
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+                FAQ
+            </a>
+</nav>
+<button class="mt-auto w-full bg-primary text-on-primary py-3 rounded-xl font-bold shadow-lg hover:bg-primary-container transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+            Create Observation
+        </button>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-30 bg-slate-50 dark:bg-slate-900 shadow-sm flex justify-between items-center px-6 py-3 pl-72">
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="absolute inset-y-0 left-3 flex items-center text-outline">
+<span class="material-symbols-outlined text-xl" data-icon="search">search</span>
+</span>
+<input class="pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-full w-80 text-sm focus:ring-2 focus:ring-primary/20" placeholder="Search students or records..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full text-slate-600 hover:bg-slate-200/50 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-full text-slate-600 hover:bg-slate-200/50 transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<button class="p-2 rounded-full text-slate-600 hover:bg-slate-200/50 transition-colors">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</button>
+<div class="h-8 w-px bg-outline-variant/30 mx-2"></div>
+<div class="flex items-center gap-3">
+<span class="text-sm font-semibold text-on-surface">Alex Mercer</span>
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover" data-alt="professional male portrait of a school teacher wearing a navy blazer in a bright office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBh0zhwcxowifQabSWU3rpsbB1kJvh28wkNmpEYTU-nWWMSI9wADS_hiIRvTRDMDi6uBV4_fGjOlkVLwwWh-aHB3c5O8cK9362iqBH_omKA1wBQxcDfm8600S4m-o70AW4L8mR8E5a0KJiXfvrFFa6agCgWklR7lV3sFVRuSUt-nqpGc4ofH6owldmfpNGUNxsvNJ6qtP--PPpgehOpAXewHHhHUn641I31QCeZ7o91xOTf9Uwn338tUx_RDEV1Mn8YPgVQCWkjg"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 pt-16 min-h-screen flex">
+<!-- Left: Student List -->
+<section class="w-80 border-r border-outline-variant/10 flex flex-col bg-surface-container-low h-[calc(100vh-64px)] overflow-hidden">
+<div class="p-4 border-b border-outline-variant/10">
+<h2 class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-4">Active Roster (24)</h2>
+<div class="flex gap-2 mb-2 overflow-x-auto pb-2 custom-scrollbar">
+<button class="px-3 py-1 bg-primary-fixed text-on-primary-fixed text-xs font-bold rounded-full whitespace-nowrap">Class 4-B</button>
+<button class="px-3 py-1 bg-surface-container-highest text-on-surface-variant text-xs font-semibold rounded-full whitespace-nowrap">Class 4-C</button>
+<button class="px-3 py-1 bg-surface-container-highest text-on-surface-variant text-xs font-semibold rounded-full whitespace-nowrap">Special Needs</button>
+</div>
+</div>
+<div class="flex-grow overflow-y-auto custom-scrollbar p-2 space-y-1">
+<!-- Student Item Active -->
+<div class="p-3 bg-surface-container-lowest rounded-xl shadow-sm border-l-4 border-primary flex items-center gap-3 cursor-pointer">
+<img alt="Student" class="w-10 h-10 rounded-lg object-cover" data-alt="close-up portrait of a young girl with curly hair smiling in a classroom setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeqjA9XtIfG9aBmYxUv2JkB-QsuFNJYrRMfgw8JCgDMFq9Deyfbw0UaupiEHkoGTfYZ9Hjkgecm0QnyEUW5UpCndYVXjqht5cJGizoa6pcq4R1fP19JMalx2FrO6YHi9dLhykvLT5YHbcgdgop1PbjTw2hC_YMW_qT9PgYKuKhJ_FQ0kkYUjutwXNtguyHHO_7rs680y1vhkroyy4xXMhOGAECJeu18X-qFKw1njU-aj31mSWnpGFGAV2WklT5K02Cnv439Smdjw"/>
+<div class="flex-grow">
+<p class="text-sm font-bold text-on-surface">Elena Rodriguez</p>
+<p class="text-[10px] text-on-surface-variant">Last obs: 2h ago</p>
+</div>
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+</div>
+<!-- Student Item -->
+<div class="p-3 hover:bg-surface-container rounded-xl flex items-center gap-3 cursor-pointer transition-colors">
+<img alt="Student" class="w-10 h-10 rounded-lg object-cover" data-alt="portrait of a young boy with glasses looking thoughtfully at a book in a library" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlQil9CBjVYlAKU8v_jNURZ5e5FsC3oHoeoCDHho-nuxP38N-7NSw2DltOJYd6bGPWyI4rbUeg0iWxKuG4R4s0nE95OfvpRZvzS6Xi_fBk3z2_4d_O-ivoVBYDAPvYFoXV1dJyXkCTgSPicjei_FSY6ZVHjhSsy59TImddFL3DQIa4g6txjnOR0AwW60eh9AVhPyT56UCmHIxNAddr2LtqVm33r-rG-Kc7TvGBlmMPKew3btdZjPkr9q-tPEKrt4ZcjfTym4JfvQ"/>
+<div class="flex-grow">
+<p class="text-sm font-medium text-on-surface">Julian Vane</p>
+<p class="text-[10px] text-on-surface-variant">Last obs: Yesterday</p>
+</div>
+</div>
+<!-- Student Item -->
+<div class="p-3 hover:bg-surface-container rounded-xl flex items-center gap-3 cursor-pointer transition-colors">
+<img alt="Student" class="w-10 h-10 rounded-lg object-cover" data-alt="side profile of a young student drawing on a piece of paper in a bright art classroom" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmwk9L5_qGjMmISdt2CjI1m9z0tYhIicMoZigUh6CyugLrqLisckr3ihPZEa6rpMNtPy7GV8ehAOblDBI3mo_kay9l1iKpCoqQvvJiI6-9SxE5p3YRm4wkl56YJuqRS6U4i9IzSJFUfeWEStcNMTmL7ACvtg_iG80p8LAIDhxfHQlYGAOuE94fjhsvcHKeS51piibZ1tyUMF0F5fsVa5WnDKosqNl9G9ooKfvSEEnItruZqHNmGZxXVwZ1HUB-UsN84zrf35oSPA"/>
+<div class="flex-grow">
+<p class="text-sm font-medium text-on-surface">Sarah Jenkins</p>
+<p class="text-[10px] text-on-surface-variant">Last obs: 3 days ago</p>
+</div>
+</div>
+<!-- Student Item -->
+<div class="p-3 hover:bg-surface-container rounded-xl flex items-center gap-3 cursor-pointer transition-colors">
+<img alt="Student" class="w-10 h-10 rounded-lg object-cover" data-alt="headshot of a smiling young boy wearing a green sweater in a sunny school playground" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0QjDyrLCKXo8_nXvH2aZiGrSgNWfK76eRiNiM2H9sJVrJgN8pvN-kfsfqht3FBSoFa88su53QgnxSr6e3hDMJzqxz_ZTuuRaaFKzrJz1r1FvaRObdSX-qZmCB5usxT6VmkcxhrwRchnzI-mdcRC5nfk-F8vyhtx4JYuYQTcVo5WDurivm0n2nP7ockdT1OoiDBt0Nx-a3F3UIS0OrZm7XJUGhR3-lPmOhS8sPnR9ZOw04YmOjknVdmJEk1biPLdK0uQia6B_DvQ"/>
+<div class="flex-grow">
+<p class="text-sm font-medium text-on-surface">Marcus Thorne</p>
+<p class="text-[10px] text-on-surface-variant">Last obs: 5 days ago</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Content: Bento Grid & Details -->
+<div class="flex-grow h-[calc(100vh-64px)] overflow-y-auto custom-scrollbar bg-background p-8">
+<div class="max-w-6xl mx-auto space-y-8">
+<!-- Header Stats -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-outline-variant/10">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Weekly Volume</p>
+<div class="flex items-end justify-between">
+<span class="text-4xl font-extrabold text-primary">42</span>
+<span class="text-xs font-bold text-secondary bg-secondary-fixed px-2 py-0.5 rounded-full">+12%</span>
+</div>
+<div class="mt-4 h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-outline-variant/10">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Focus Balance</p>
+<div class="flex gap-1 mt-3">
+<div class="h-10 flex-grow bg-primary-fixed-dim rounded-lg" title="Logical"></div>
+<div class="h-10 flex-grow bg-secondary-fixed-dim rounded-lg" title="Linguistic"></div>
+<div class="h-10 flex-grow bg-tertiary-fixed-dim rounded-lg" title="Kinesthetic"></div>
+<div class="h-10 flex-grow bg-primary/20 rounded-lg" title="Musical"></div>
+</div>
+<p class="text-[10px] text-on-surface-variant mt-2">Logical-Mathematical leads this week</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-outline-variant/10">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Priority Attention</p>
+<div class="flex items-center gap-4 mt-2">
+<div class="relative w-12 h-12">
+<svg class="w-12 h-12 transform -rotate-90">
+<circle class="text-surface-container" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-tertiary" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-dasharray="125.6" stroke-dashoffset="31.4" stroke-width="4"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center text-[10px] font-bold">75%</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-tight">3 critical observations pending review.</p>
+</div>
+</div>
+</div>
+<!-- Main Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Form: New Observation -->
+<div class="lg:col-span-7 bg-surface-container-lowest p-8 rounded-3xl shadow-sm border border-outline-variant/5">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="text-2xl font-extrabold tracking-tight text-on-surface">New Observation</h3>
+<p class="text-sm text-on-surface-variant">Recording for Elena Rodriguez</p>
+</div>
+<span class="bg-primary/5 text-primary px-4 py-1.5 rounded-full text-xs font-bold">Session: Art Therapy</span>
+</div>
+<form class="space-y-6">
+<div>
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Observation Notes</label>
+<div class="border border-outline-variant/30 rounded-xl overflow-hidden">
+<div class="bg-surface-container-low px-4 py-2 border-b border-outline-variant/20 flex gap-4">
+<button class="material-symbols-outlined text-lg text-outline" data-icon="format_bold" type="button">format_bold</button>
+<button class="material-symbols-outlined text-lg text-outline" data-icon="format_italic" type="button">format_italic</button>
+<button class="material-symbols-outlined text-lg text-outline" data-icon="format_list_bulleted" type="button">format_list_bulleted</button>
+<div class="flex-grow"></div>
+<button class="material-symbols-outlined text-lg text-outline" data-icon="attach_file" type="button">attach_file</button>
+</div>
+<textarea class="w-full p-4 text-sm border-none focus:ring-0 placeholder:text-outline-variant" placeholder="Describe the behavior, response, or breakthrough noticed..." rows="6"></textarea>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div>
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-3">Intelligence Types</label>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-lg text-xs font-bold border border-primary/20 cursor-pointer">Linguistic</span>
+<span class="px-3 py-1 bg-slate-100 text-outline rounded-lg text-xs font-medium cursor-pointer hover:bg-slate-200">Kinesthetic</span>
+<span class="px-3 py-1 bg-slate-100 text-outline rounded-lg text-xs font-medium cursor-pointer hover:bg-slate-200">Logical</span>
+<span class="px-3 py-1 bg-slate-100 text-outline rounded-lg text-xs font-medium cursor-pointer hover:bg-slate-200">Interpersonal</span>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-3">Priority Level</label>
+<div class="flex gap-4">
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="text-primary focus:ring-primary h-4 w-4" name="priority" type="radio"/>
+<span class="text-xs font-semibold">Normal</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer text-secondary">
+<input class="text-secondary focus:ring-secondary h-4 w-4" name="priority" type="radio"/>
+<span class="text-xs font-bold">Important</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer text-tertiary">
+<input class="text-tertiary focus:ring-tertiary h-4 w-4" name="priority" type="radio"/>
+<span class="text-xs font-black">Critical</span>
+</label>
+</div>
+</div>
+</div>
+<div class="pt-4 flex justify-end gap-3">
+<button class="px-6 py-2.5 rounded-xl text-sm font-bold text-on-surface-variant hover:bg-surface-container transition-colors" type="button">Draft</button>
+<button class="px-8 py-2.5 rounded-xl bg-primary text-on-primary text-sm font-bold shadow-md hover:bg-primary-container transition-all" type="submit">Submit Entry</button>
+</div>
+</form>
+</div>
+<!-- History Timeline -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-3xl shadow-sm border border-outline-variant/5 flex-grow">
+<h3 class="text-lg font-bold text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="history">history</span>
+                                Recent History
+                            </h3>
+<div class="space-y-6 relative before:absolute before:left-3.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-outline-variant/20">
+<!-- Timeline Item -->
+<div class="relative pl-10">
+<div class="absolute left-0 w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center z-10 border-4 border-surface-container-lowest">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="palette">palette</span>
+</div>
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-sm font-bold">Creative Expression</h4>
+<span class="text-[10px] font-bold text-on-surface-variant/60">OCT 14</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed line-clamp-2 italic">
+                                        "Elena used vibrant colors to represent her emotions during the storytelling exercise. Very engaged."
+                                    </p>
+<div class="mt-2 flex gap-1">
+<span class="text-[9px] font-bold bg-secondary/10 text-secondary px-1.5 py-0.5 rounded">Visual</span>
+</div>
+</div>
+<!-- Timeline Item -->
+<div class="relative pl-10">
+<div class="absolute left-0 w-8 h-8 rounded-full bg-tertiary/10 flex items-center justify-center z-10 border-4 border-surface-container-lowest">
+<span class="material-symbols-outlined text-[16px] text-tertiary" data-icon="warning">warning</span>
+</div>
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-sm font-bold text-tertiary">Behavioral Incident</h4>
+<span class="text-[10px] font-bold text-on-surface-variant/60">OCT 12</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed line-clamp-2">
+                                        "Struggled with peer transition during mathematics. Required 5 minutes of cool-down time in the gallery."
+                                    </p>
+<div class="mt-2 flex gap-1">
+<span class="text-[9px] font-bold bg-tertiary/10 text-tertiary px-1.5 py-0.5 rounded">High Support</span>
+</div>
+</div>
+<!-- Timeline Item -->
+<div class="relative pl-10">
+<div class="absolute left-0 w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center z-10 border-4 border-surface-container-lowest">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="menu_book">menu_book</span>
+</div>
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-sm font-bold">Reading Milestone</h4>
+<span class="text-[10px] font-bold text-on-surface-variant/60">OCT 09</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed line-clamp-2">
+                                        "Successfully decoded complex multi-syllabic words during the group reading session today."
+                                    </p>
+</div>
+</div>
+<button class="w-full mt-8 py-2.5 rounded-xl border border-outline-variant/30 text-xs font-bold text-on-surface-variant hover:bg-slate-50 transition-colors">
+                                View Full Narrative History
+                            </button>
+</div>
+<!-- Mini Profile Card -->
+<div class="bg-gradient-to-br from-primary to-primary-container p-6 rounded-3xl text-on-primary shadow-xl">
+<div class="flex items-center gap-4 mb-4">
+<img alt="Student Large" class="w-14 h-14 rounded-2xl border-2 border-white/20 object-cover" data-alt="profile of a young girl with a bright smile in school uniform outdoors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmrEC5_1h8W3jiQpFntYCaq76YCdRMp9MytzES1JFsjBoXSa3C7KBlpCo5pdqCibSOqy_PDNedCbtp37SpwBiHKAFw6TB3_mp5k549WYhZ8iu4v0HeaYdb8T66jye4rO7ib22gARBSKUcd4EFbFo125X06eMJxW9AkaSX7-mpmyAywbwWt91SDmICFhjyDRWiBOK6aykKxyVAKiyhdlTwbh9v6UttHWfrcvEr3tYOrNF-SBJvnHmc9WSScvBR8QElxPhOXvgcvyg"/>
+<div>
+<h4 class="text-lg font-bold">Elena Rodriguez</h4>
+<p class="text-xs opacity-80">Grade 4 • Age 10</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white/10 p-3 rounded-xl backdrop-blur-sm">
+<p class="text-[10px] font-bold uppercase opacity-70 mb-1">Attendance</p>
+<p class="text-lg font-black">98%</p>
+</div>
+<div class="bg-white/10 p-3 rounded-xl backdrop-blur-sm">
+<p class="text-[10px] font-bold uppercase opacity-70 mb-1">Avg. Grade</p>
+<p class="text-lg font-black">A-</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Signature Action Banner -->
+<div class="fixed bottom-6 left-[20rem] right-8 z-40 bg-gradient-to-r from-primary to-primary-container p-4 rounded-2xl flex items-center justify-between shadow-2xl">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<p class="text-white text-sm font-bold">AI Insight Generation</p>
+<p class="text-white/70 text-xs">Horizon can summarize these observations for the upcoming Parent-Teacher meeting.</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-6 py-2 bg-surface-container-lowest text-primary rounded-xl font-bold text-sm shadow-lg hover:scale-105 transition-transform active:scale-95">Generate Report</button>
+<button class="p-2 text-white/50 hover:text-white">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+</div>
+</body></html>

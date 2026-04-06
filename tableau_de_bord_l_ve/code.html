@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tableau de bord élève - Horizon</title>
+<!-- Google Fonts: Plus Jakarta Sans & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            horizon: {
+              blue: '#1A73E8',
+              slate: {
+                50: '#f8fafc',
+                100: '#f1f5f9',
+                200: '#e2e8f0',
+                400: '#94a3b8',
+                500: '#64748b',
+                600: '#475569',
+                900: '#0f172a',
+              }
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          borderRadius: {
+            'custom': '1rem',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-layout">
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 180px;
+      height: 180px;
+    }
+  </style>
+</head>
+<body class="bg-slate-100">
+<!-- BEGIN: SideNavBar -->
+<nav class="h-screen w-64 fixed left-0 top-0 bg-white z-50 flex flex-col py-6 px-4" data-purpose="side-navigation">
+<div class="mb-10 px-4">
+<span class="text-2xl font-bold text-blue-700 tracking-tight flex items-center gap-2">
+<svg class="w-8 h-8" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+        Horizon
+      </span>
+</div>
+<ul class="space-y-2 flex-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-blue-700 font-semibold border-r-4 border-blue-700 bg-blue-50 transition-colors" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          Tableau de bord
+        </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100 transition-colors rounded-lg" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          Mon profil d'intelligences
+        </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100 transition-colors rounded-lg" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          Recommandations
+        </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100 transition-colors rounded-lg" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          Faire le test
+        </a>
+</li>
+</ul>
+</nav>
+<!-- END: SideNavBar -->
+<!-- BEGIN: MainContentWrapper -->
+<main class="ml-64 min-h-screen">
+<!-- BEGIN: TopNavBar -->
+<header class="h-16 px-8 flex justify-between items-center bg-white/85 backdrop-blur-md sticky top-0 z-40 shadow-sm" data-purpose="top-navigation">
+<h2 class="text-xl font-display font-bold text-slate-800">Tableau de bord élève</h2>
+<div class="flex items-center gap-6">
+<button class="text-slate-500 hover:text-blue-600 transition-colors" data-purpose="notifications-btn">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="flex items-center gap-2 cursor-pointer group" data-purpose="user-profile">
+<div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-sm">A</div>
+<span class="font-semibold text-slate-700 group-hover:text-blue-700 transition-colors">ACHRAF</span>
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+</div>
+</header>
+<!-- END: TopNavBar -->
+<div class="p-8 space-y-8">
+<!-- BEGIN: WelcomeBanner -->
+<section class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-custom p-8 text-white shadow-lg" data-purpose="welcome-section">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+<div class="space-y-2">
+<h1 class="text-4xl font-display font-extrabold">Bonjour, ACHRAF!</h1>
+<p class="text-blue-100 text-lg">Bienvenue dans votre espace personnel de découverte des intelligences.</p>
+</div>
+<div class="flex flex-wrap gap-4 w-full md:w-auto">
+<!-- Stat Card 1 -->
+<div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 flex items-center gap-4 flex-1 min-w-[200px]">
+<div class="bg-white/20 p-2 rounded-xl">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<p class="text-xs uppercase tracking-wider text-blue-200">Tests Complétés</p>
+<p class="text-2xl font-bold">3/3</p>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 flex items-center gap-4 flex-1 min-w-[200px]">
+<div class="bg-white/20 p-2 rounded-xl">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<p class="text-xs uppercase tracking-wider text-blue-200">Recommandations</p>
+<p class="text-2xl font-bold">12</p>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 flex items-center gap-4 flex-1 min-w-[200px]">
+<div class="bg-white/20 p-2 rounded-xl">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<p class="text-xs uppercase tracking-wider text-blue-200">Activités à Venir</p>
+<p class="text-2xl font-bold">3</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: WelcomeBanner -->
+<!-- BEGIN: DashboardGrid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Intelligence Profile Card -->
+<section class="bg-white p-6 rounded-custom shadow-sm border border-slate-200 flex flex-col" data-purpose="intelligence-profile">
+<div class="flex items-center gap-3 mb-2">
+<svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<h3 class="font-display font-bold text-slate-800 text-lg">Mon profil d'intelligences</h3>
+</div>
+<p class="text-sm text-slate-500 mb-8">Basé sur vos derniers résultats</p>
+<div class="flex flex-col items-center flex-1">
+<!-- Simulated Donut Chart using Canvas -->
+<div class="chart-container mb-6">
+<canvas height="180" id="intelligenceChart" width="180"></canvas>
+</div>
+<!-- Legend -->
+<div class="grid grid-cols-2 gap-x-4 gap-y-2 text-[10px] text-slate-600 w-full mb-8">
+<div class="flex items-center gap-2"><span class="w-2 h-2 bg-blue-500 rounded-sm"></span> Logique-mathématique</div>
+<div class="flex items-center gap-2"><span class="w-2 h-2 bg-red-400 rounded-sm"></span> Verbale-linguistique</div>
+<div class="flex items-center gap-2"><span class="w-2 h-2 bg-yellow-400 rounded-sm"></span> Visuelle-spatiale</div>
+<div class="flex items-center gap-2"><span class="w-2 h-2 bg-blue-900 rounded-sm"></span> Musicale-rythmique</div>
+<div class="flex items-center gap-2"><span class="w-2 h-2 bg-orange-400 rounded-sm"></span> Corporelle-kinesthésique</div>
+<div class="flex items-center gap-2"><span class="w-2 h-2 bg-cyan-500 rounded-sm"></span> Interpersonnelle</div>
+<div class="flex items-center gap-2"><span class="w-2 h-2 bg-purple-600 rounded-sm"></span> Intrapersonnelle</div>
+<div class="flex items-center gap-2"><span class="w-2 h-2 bg-green-500 rounded-sm"></span> Naturaliste</div>
+</div>
+<button class="w-full py-2 border border-blue-600 text-blue-600 rounded-lg font-semibold hover:bg-blue-50 transition-colors text-sm">Voir mon profil complet</button>
+</div>
+</section>
+<!-- Recommendations Card -->
+<section class="bg-white p-6 rounded-custom shadow-sm border border-slate-200 border-t-4 border-t-orange-400" data-purpose="recommendations-list">
+<div class="flex items-center gap-3 mb-2">
+<svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<h3 class="font-display font-bold text-slate-800 text-lg">Recommandations personnalisées</h3>
+</div>
+<p class="text-sm text-slate-500 mb-8">Filières qui correspondent à votre profil</p>
+<div class="space-y-6">
+<div class="flex justify-between items-center group cursor-pointer">
+<span class="text-slate-700 font-medium group-hover:text-blue-600">Ingénierie informatique</span>
+<span class="text-xs font-bold text-orange-600 bg-orange-50 px-2 py-1 rounded">95% de correspondance</span>
+</div>
+<div class="flex justify-between items-center group cursor-pointer">
+<span class="text-slate-700 font-medium group-hover:text-blue-600">Sciences de la donnée</span>
+<span class="text-xs font-bold text-orange-600 bg-orange-50 px-2 py-1 rounded">90% de correspondance</span>
+</div>
+<div class="flex justify-between items-center group cursor-pointer">
+<span class="text-slate-700 font-medium group-hover:text-blue-600">Architecture</span>
+<span class="text-xs font-bold text-orange-600 bg-orange-50 px-2 py-1 rounded">85% de correspondance</span>
+</div>
+</div>
+<div class="mt-12 text-center">
+<a class="text-orange-600 font-bold text-sm hover:underline" href="#">Voir toutes les recommandations</a>
+</div>
+</section>
+<!-- Future Activities Card -->
+<section class="bg-white p-6 rounded-custom shadow-sm border border-slate-200" data-purpose="future-activities">
+<div class="flex items-center gap-3 mb-2">
+<svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<h3 class="font-display font-bold text-slate-800 text-lg">Activités à venir</h3>
+</div>
+<p class="text-sm text-slate-500 mb-8">Évènements et ateliers recommandés</p>
+<div class="space-y-6">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-sm font-bold text-slate-800">Atelier découverte des métiers</h4>
+<p class="text-xs text-blue-500">15 juin 2025</p>
+</div>
+<span class="text-[10px] font-bold text-green-600 bg-green-50 px-2 py-1 rounded uppercase">Atelier</span>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-sm font-bold text-slate-800">Rencontre avec un ingénieur</h4>
+<p class="text-xs text-blue-500">22 juin 2025</p>
+</div>
+<span class="text-[10px] font-bold text-green-600 bg-green-50 px-2 py-1 rounded uppercase">Entretien</span>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-sm font-bold text-slate-800">Visite d'entreprise</h4>
+<p class="text-xs text-blue-500">30 juin 2025</p>
+</div>
+<span class="text-[10px] font-bold text-green-600 bg-green-50 px-2 py-1 rounded uppercase">Sortie</span>
+</div>
+</div>
+<div class="mt-12">
+<button class="w-full py-2 border border-slate-300 text-slate-600 rounded-lg font-semibold hover:bg-slate-50 transition-colors text-sm">Voir toutes les activités</button>
+</div>
+</section>
+</div>
+<!-- END: DashboardGrid -->
+<!-- BEGIN: CTABanner -->
+<section class="relative bg-blue-900 rounded-custom p-8 text-white overflow-hidden shadow-xl" data-purpose="cta-section">
+<div class="relative z-10 max-w-2xl">
+<h2 class="text-2xl font-display font-bold mb-2">Pas encore fait le test d'intelligences ?</h2>
+<p class="text-blue-200 mb-8">Découvrez votre profil d'intelligences multiples en quelques minutes</p>
+<button class="bg-white text-blue-900 px-6 py-3 rounded-lg font-bold flex items-center gap-3 hover:bg-blue-50 transition-all active:scale-95 shadow-lg">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Faire le test maintenant
+          </button>
+</div>
+<!-- Decorative Brain Background Icon -->
+<div class="absolute right-[-20px] top-[-20px] opacity-10 pointer-events-none">
+<svg class="w-80 h-80" fill="white" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L8 14v1c0 1.1.9 2 2 2v1.93zM17.9 17.39c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"></path></svg>
+</div>
+</section>
+<!-- END: CTABanner -->
+</div>
+</main>
+<!-- END: MainContentWrapper -->
+<!-- BEGIN: Scripts -->
+<script data-purpose="canvas-setup">
+    window.addEventListener('DOMContentLoaded', () => {
+      const canvas = document.getElementById('intelligenceChart');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+        const radius = 60;
+        const thickness = 18;
+
+        const data = [
+          { color: '#3B82F6', value: 0.15 }, // Blue
+          { color: '#F87171', value: 0.10 }, // Red
+          { color: '#FBBF24', value: 0.12 }, // Yellow
+          { color: '#1E3A8A', value: 0.18 }, // Navy
+          { color: '#FB923C', value: 0.08 }, // Orange
+          { color: '#06B6D4', value: 0.14 }, // Cyan
+          { color: '#9333EA', value: 0.10 }, // Purple
+          { color: '#22C55E', value: 0.13 }, // Green
+        ];
+
+        let startAngle = -0.5 * Math.PI;
+
+        data.forEach(slice => {
+          const sliceAngle = slice.value * 2 * Math.PI;
+          ctx.beginPath();
+          ctx.arc(centerX, centerY, radius, startAngle, startAngle + sliceAngle);
+          ctx.lineWidth = thickness;
+          ctx.strokeStyle = slice.color;
+          ctx.stroke();
+          startAngle += sliceAngle;
+        });
+      }
+    });
+  </script>
+<!-- END: Scripts -->
+</body></html>

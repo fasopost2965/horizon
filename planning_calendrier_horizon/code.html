@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Horizon | Academic Calendar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f7f9fb",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "outline": "#727785",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e6e8ea",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-background": "#191c1e",
+                        "surface-tint": "#005ac2",
+                        "outline-variant": "#c1c6d6",
+                        "tertiary-container": "#dd3739",
+                        "inverse-primary": "#adc6ff",
+                        "on-tertiary-fixed": "#410004",
+                        "surface-variant": "#e0e3e5",
+                        "on-surface-variant": "#414754",
+                        "inverse-surface": "#2d3133",
+                        "secondary-container": "#fd761a",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-fixed-dim": "#adc6ff",
+                        "surface-container": "#eceef0",
+                        "primary-fixed": "#d8e2ff",
+                        "on-tertiary-container": "#150001",
+                        "secondary": "#9d4300",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#ffdbca",
+                        "tertiary": "#b91a24",
+                        "on-secondary-fixed-variant": "#783200",
+                        "on-secondary-fixed": "#341100",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "tertiary-fixed": "#ffdad7",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-bright": "#f7f9fb",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d8dadc",
+                        "on-primary-fixed-variant": "#004395",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#001a42",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#ffb690",
+                        "primary-container": "#2573e6",
+                        "on-secondary-container": "#5c2400",
+                        "surface": "#f7f9fb",
+                        "primary": "#005ac2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+            color: #191c1e;
+        }
+        .headline-font {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+    </style>
+</head>
+<body class="bg-background">
+<!-- Desktop SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-slate-50 dark:bg-slate-950 p-4 space-y-2 z-40">
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+</div>
+<div>
+<h1 class="text-xl font-black text-blue-800 dark:text-blue-300 headline-font leading-none">Horizon</h1>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Cognitive Gallery</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-transform duration-200 font-medium text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-300 rounded-lg shadow-sm font-bold font-['Plus_Jakarta_Sans'] text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+                Calendar
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-transform duration-200 font-medium text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+                Messages
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-transform duration-200 font-medium text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+                Analytics
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-transform duration-200 font-medium text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+</nav>
+<button class="w-full py-4 bg-primary text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 mb-6">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+            New Insight
+        </button>
+<div class="pt-4 border-t border-slate-200/50 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+                Help
+            </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Sign Out
+            </a>
+</div>
+</aside>
+<!-- TopNavBar (Mobile & Desktop Header Area) -->
+<header class="fixed top-0 w-full flex justify-between items-center px-6 py-3 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl shadow-sm z-50 md:pl-72">
+<div class="flex items-center gap-4">
+<h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 headline-font">Academic Calendar</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-slate-100/50 px-4 py-2 rounded-full border border-transparent focus-within:border-primary transition-all">
+<span class="material-symbols-outlined text-slate-400 text-lg" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48" placeholder="Search events..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-slate-100/50 rounded-full transition-colors relative">
+<span class="material-symbols-outlined text-slate-600" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-tertiary rounded-full"></span>
+</button>
+<button class="p-2 hover:bg-slate-100/50 rounded-full transition-colors">
+<span class="material-symbols-outlined text-slate-600" data-icon="inbox">inbox</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden ml-2 border-2 border-white shadow-sm">
+<img alt="Administrator profile" class="w-full h-full object-cover" data-alt="Close up portrait of a professional woman in her 30s with a friendly expression and office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGPnyNthfe9-T48gE0jnzh6VXH0hrSnRNbiNEx1l932shUZitQVlj4hF_7m0RFiI4kcspGsZIS0tnIS-4oX_jrGxySVZ86Zdb4tG5LRxP-bGlfR6dtIrebkvGmiV5LN65DyGVKgf4qybj-Ltp_tMkkj7VWgvyNuZWGuPZgH6p7byrACtbfS20IYOrCgNJdqX2EKelEU5N1EH3WKSMvr1ICqPXqZn9WPfD-G9AAmR3CzSUA4A9sYbKo1HitYFpy0BeIPaVQEfpnVw"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="md:pl-64 pt-20 pb-20 md:pb-0 min-h-screen">
+<div class="p-6 max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Calendar Grid (8 cols) -->
+<div class="lg:col-span-8 space-y-6">
+<!-- Calendar Controls -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<h3 class="text-xl font-extrabold headline-font text-on-background">October 2024</h3>
+<div class="flex bg-surface-container rounded-lg p-1">
+<button class="p-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="p-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<button class="px-4 py-1.5 text-sm font-bold border border-outline-variant/30 rounded-lg hover:bg-surface-container transition-colors">Today</button>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-low p-1 rounded-xl">
+<button class="px-4 py-1.5 text-sm font-bold bg-white shadow-sm rounded-lg text-primary">Month</button>
+<button class="px-4 py-1.5 text-sm font-medium text-on-surface-variant hover:text-on-surface">Week</button>
+<button class="px-4 py-1.5 text-sm font-medium text-on-surface-variant hover:text-on-surface">List</button>
+</div>
+</div>
+<!-- Grid -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm border border-transparent">
+<div class="calendar-grid bg-surface-container-low border-b border-outline-variant/10">
+<div class="py-4 text-center text-xs font-bold text-on-surface-variant uppercase tracking-wider">Sun</div>
+<div class="py-4 text-center text-xs font-bold text-on-surface-variant uppercase tracking-wider">Mon</div>
+<div class="py-4 text-center text-xs font-bold text-on-surface-variant uppercase tracking-wider">Tue</div>
+<div class="py-4 text-center text-xs font-bold text-on-surface-variant uppercase tracking-wider">Wed</div>
+<div class="py-4 text-center text-xs font-bold text-on-surface-variant uppercase tracking-wider">Thu</div>
+<div class="py-4 text-center text-xs font-bold text-on-surface-variant uppercase tracking-wider">Fri</div>
+<div class="py-4 text-center text-xs font-bold text-on-surface-variant uppercase tracking-wider">Sat</div>
+</div>
+<div class="calendar-grid grid-rows-5">
+<!-- Row 1 -->
+<div class="min-h-[120px] p-2 border-r border-b border-outline-variant/5 bg-slate-50/50 text-slate-400">29</div>
+<div class="min-h-[120px] p-2 border-r border-b border-outline-variant/5 bg-slate-50/50 text-slate-400">30</div>
+<div class="min-h-[120px] p-2 border-r border-b border-outline-variant/5">1</div>
+<div class="min-h-[120px] p-2 border-r border-b border-outline-variant/5">
+<span class="text-sm font-medium mb-2 block">2</span>
+<div class="bg-blue-100 text-blue-700 text-[10px] p-1.5 rounded-lg font-bold mb-1 border-l-4 border-blue-600">Advanced Math Test</div>
+</div>
+<div class="min-h-[120px] p-2 border-r border-b border-outline-variant/5">3</div>
+<div class="min-h-[120px] p-2 border-r border-b border-outline-variant/5">
+<span class="text-sm font-medium mb-2 block">4</span>
+<div class="bg-orange-100 text-orange-800 text-[10px] p-1.5 rounded-lg font-bold border-l-4 border-secondary">Workshop</div>
+</div>
+<div class="min-h-[120px] p-2 border-b border-outline-variant/5">5</div>
+<!-- Row 2 -->
+<div class="min-h-[120px] p-2 border-r border-b border-outline-variant/5">6</div>
+<div class="min-h-[120px] p-2 border-r border-b border-outline-variant/5">7</div>
+<div class="min-h-[120px] p-2 border-r border-b border-outline-variant/5">8</div>
+<div class="min-h-[120px] p-2 border-r border-b border-outline-variant/5 bg-blue-50 ring-2 ring-primary ring-inset rounded-lg m-1">
+<span class="text-sm font-extrabold text-primary mb-2 block">9</span>
+<div class="bg-primary text-on-primary text-[10px] p-1.5 rounded-lg font-bold mb-1">Today: PT Meeting</div>
+<div class="bg-tertiary-container/10 text-tertiary text-[10px] p-1.5 rounded-lg font-bold border-l-4 border-tertiary">Bio Submission</div>
+</div>
+<div class="min-h-[120px] p-2 border-r border-b border-outline-variant/5">10</div>
+<div class="min-h-[120px] p-2 border-r border-b border-outline-variant/5">11</div>
+<div class="min-h-[120px] p-2 border-b border-outline-variant/5">12</div>
+<!-- Row 3 -->
+<div class="min-h-[120px] p-2 border-r border-b border-outline-variant/5">13</div>
+<div class="min-h-[120px] p-2 border-r border-b border-outline-variant/5">
+<span class="text-sm font-medium mb-2 block">14</span>
+<div class="bg-indigo-100 text-indigo-700 text-[10px] p-1.5 rounded-lg font-bold border-l-4 border-indigo-600">Career Fair</div>
+</div>
+<div class="min-h-[120px] p-2 border-r border-b border-outline-variant/5">15</div>
+<div class="min-h-[120px] p-2 border-r border-b border-outline-variant/5">16</div>
+<div class="min-h-[120px] p-2 border-r border-b border-outline-variant/5">17</div>
+<div class="min-h-[120px] p-2 border-r border-b border-outline-variant/5">
+<span class="text-sm font-medium mb-2 block">18</span>
+<div class="bg-emerald-100 text-emerald-700 text-[10px] p-1.5 rounded-lg font-bold border-l-4 border-emerald-600">Sports Day</div>
+</div>
+<div class="min-h-[120px] p-2 border-b border-outline-variant/5">19</div>
+<!-- Row 4-5 omitted for brevity in static view -->
+<div class="min-h-[120px] p-2 border-r border-outline-variant/5">20</div>
+<div class="min-h-[120px] p-2 border-r border-outline-variant/5">21</div>
+<div class="min-h-[120px] p-2 border-r border-outline-variant/5">22</div>
+<div class="min-h-[120px] p-2 border-r border-outline-variant/5">23</div>
+<div class="min-h-[120px] p-2 border-r border-outline-variant/5">24</div>
+<div class="min-h-[120px] p-2 border-r border-outline-variant/5">25</div>
+<div class="min-h-[120px] p-2">26</div>
+</div>
+</div>
+<!-- Category Legend -->
+<div class="flex flex-wrap gap-6 p-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-blue-600"></span>
+<span class="text-xs font-bold text-on-surface-variant uppercase">Academic Tests</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="text-xs font-bold text-on-surface-variant uppercase">Workshops</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-emerald-600"></span>
+<span class="text-xs font-bold text-on-surface-variant uppercase">School Events</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-tertiary"></span>
+<span class="text-xs font-bold text-on-surface-variant uppercase">Critical Deadlines</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Sidebar (4 cols) -->
+<div class="lg:col-span-4 space-y-8">
+<!-- Featured Action -->
+<div class="bg-gradient-to-br from-primary to-primary-container p-6 rounded-2xl text-on-primary shadow-xl shadow-primary/20">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h4 class="text-lg font-bold headline-font leading-tight">Career Orientation<br/>Workshop</h4>
+<p class="text-xs text-white/80 mt-1">Friday, Oct 14 • 10:00 AM</p>
+</div>
+<span class="material-symbols-outlined text-white/40 text-4xl" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<button class="w-full bg-surface-container-lowest text-primary py-3 rounded-xl font-bold hover:scale-[1.02] transition-transform">
+                            RSVP Now
+                        </button>
+</div>
+<!-- Upcoming Deadlines -->
+<section class="space-y-4">
+<h4 class="text-sm font-black text-on-surface-variant uppercase tracking-widest px-1">Upcoming Deadlines</h4>
+<div class="space-y-3">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border-l-4 border-tertiary">
+<div class="flex justify-between items-center mb-1">
+<span class="text-[10px] font-bold text-tertiary uppercase">Critical</span>
+<span class="text-[10px] font-medium text-on-surface-variant">2 days left</span>
+</div>
+<h5 class="text-sm font-bold text-on-surface">Biology Lab Report Submission</h5>
+<p class="text-xs text-on-surface-variant mt-1">Section A-12, Molecular Analysis</p>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border-l-4 border-secondary">
+<div class="flex justify-between items-center mb-1">
+<span class="text-[10px] font-bold text-secondary uppercase">Project</span>
+<span class="text-[10px] font-medium text-on-surface-variant">5 days left</span>
+</div>
+<h5 class="text-sm font-bold text-on-surface">History Video Presentation</h5>
+<p class="text-xs text-on-surface-variant mt-1">The industrial revolution impact</p>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border-l-4 border-primary">
+<div class="flex justify-between items-center mb-1">
+<span class="text-[10px] font-bold text-primary uppercase">Activity</span>
+<span class="text-[10px] font-medium text-on-surface-variant">Next week</span>
+</div>
+<h5 class="text-sm font-bold text-on-surface">Annual Sports Meet Registration</h5>
+<p class="text-xs text-on-surface-variant mt-1">Electronic registration portal</p>
+</div>
+</div>
+</section>
+<!-- Mini Stats / Gallery Aesthetic -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-5 rounded-2xl flex flex-col justify-between aspect-square">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="event_available">event_available</span>
+<div>
+<p class="text-3xl font-black headline-font text-primary">12</p>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase">Events this month</p>
+</div>
+</div>
+<div class="bg-surface-container-highest p-5 rounded-2xl flex flex-col justify-between aspect-square">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="diversity_3">diversity_3</span>
+<div>
+<p class="text-3xl font-black headline-font text-secondary">03</p>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase">PT Meetings</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 md:hidden bg-white/90 dark:bg-slate-900/90 backdrop-blur-md z-50 rounded-t-2xl shadow-[0_-4px_20px_rgba(0,0,0,0.05)] border-t border-slate-100">
+<a class="flex flex-col items-center justify-center text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[10px] font-bold font-['Inter']">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-xl px-5 py-1 scale-110 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="text-[10px] font-bold font-['Inter']">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="text-[10px] font-bold font-['Inter']">Inbox</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="text-[10px] font-bold font-['Inter']">Stats</span>
+</a>
+</nav>
+<!-- Floating Action Button for Tasks -->
+<button class="fixed bottom-24 right-6 md:bottom-8 md:right-8 w-14 h-14 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined text-2xl" data-icon="add">add</span>
+</button>
+</body></html>

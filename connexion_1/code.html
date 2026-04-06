@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Connexion - Horizon</title>
+<!-- Load Tailwind CSS v3 with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Font: Plus Jakarta Sans from Design System -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            horizon: {
+              primary: '#1A73E8', // Custom color from design system
+              blue: '#4285F4',
+              gray: '#6B7280',
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          borderRadius: {
+            'custom': '4px', // ROUND_FOUR from design system
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="background-gradient">
+    /* Subtle blue/orange gradient background matching the image */
+    body {
+      background: linear-gradient(135deg, #c3dafb 0%, #f7d7be 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+  </style>
+<style data-purpose="typography">
+    .text-title {
+      font-weight: 700;
+      color: #111827;
+    }
+    .text-subtitle {
+      color: #6B7280;
+      font-size: 0.875rem;
+    }
+    .label-style {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+<!-- BEGIN: MainContent -->
+<main class="w-full max-w-md px-4 py-8" data-purpose="login-container">
+<!-- BEGIN: LoginCard -->
+<div class="bg-white shadow-xl rounded-custom overflow-hidden p-8 md:p-12" data-purpose="login-card">
+<!-- BEGIN: HeaderSection -->
+<div class="text-center mb-10" data-purpose="card-header">
+<!-- Logo Placeholder for Horizon -->
+<div class="flex justify-center mb-6">
+<div class="flex items-center space-x-1">
+<span class="text-horizon-primary font-bold text-xl tracking-tighter">HORIZON</span>
+</div>
+</div>
+<h1 class="text-title text-2xl mb-2">Connexion</h1>
+<p class="text-subtitle">Connectez-vous à votre compte Horizon</p>
+</div>
+<!-- END: HeaderSection -->
+<!-- BEGIN: LoginForm -->
+<form action="#" class="space-y-6" data-purpose="login-form" method="POST">
+<!-- Email Field -->
+<div data-purpose="input-group-email">
+<label class="label-style" for="email">Email</label>
+<input class="w-full px-4 py-3 border border-gray-200 rounded-custom focus:ring-2 focus:ring-horizon-primary focus:border-transparent outline-none transition-all placeholder:text-gray-300" id="email" name="email" placeholder="votre@email.com" required="" type="email"/>
+</div>
+<!-- Password Field -->
+<div data-purpose="input-group-password">
+<label class="label-style" for="password">Mot de passe</label>
+<input class="w-full px-4 py-3 border border-gray-200 rounded-custom focus:ring-2 focus:ring-horizon-primary focus:border-transparent outline-none transition-all placeholder:text-gray-300" id="password" name="password" placeholder="........" required="" type="password"/>
+</div>
+<!-- Submit Button -->
+<div class="pt-2" data-purpose="form-actions">
+<button class="w-full bg-horizon-blue hover:bg-blue-600 text-white font-medium py-3 px-4 rounded-custom transition-colors duration-200 text-sm" type="submit">
+            Se connecter
+          </button>
+</div>
+</form>
+<!-- END: LoginForm -->
+<!-- BEGIN: FooterLinks -->
+<div class="mt-10 text-center" data-purpose="card-footer">
+<p class="text-sm text-gray-600">
+          Pas encore de compte ? 
+          <a class="text-horizon-blue hover:underline font-medium" href="#">S'inscrire</a>
+</p>
+</div>
+<!-- END: FooterLinks -->
+</div>
+<!-- END: LoginCard -->
+</main>
+<!-- END: MainContent -->
+</body></html>

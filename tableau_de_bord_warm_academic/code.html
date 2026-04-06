@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#394b35",
+                    "inverse-primary": "#b7cdb0",
+                    "surface-container-low": "#f6f3ea",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-variant": "#e5e2da",
+                    "on-tertiary-fixed": "#291800",
+                    "surface-container-high": "#ebe8df",
+                    "on-secondary-container": "#773319",
+                    "on-secondary-fixed": "#380d00",
+                    "background": "#fcf9f0",
+                    "surface-container-highest": "#e5e2da",
+                    "error": "#ba1a1a",
+                    "tertiary-container": "#8d6f45",
+                    "outline-variant": "#c4c8be",
+                    "primary-fixed": "#d3e9cb",
+                    "primary": "#4e6149",
+                    "on-surface-variant": "#444841",
+                    "on-background": "#1c1c17",
+                    "surface-container": "#f1eee5",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#763318",
+                    "inverse-on-surface": "#f4f1e8",
+                    "secondary-fixed": "#ffdbcf",
+                    "secondary-container": "#fd9e7b",
+                    "surface-bright": "#fcf9f0",
+                    "secondary": "#94492d",
+                    "on-tertiary-container": "#fffbff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed": "#0f1f0d",
+                    "tertiary-fixed-dim": "#e5c18f",
+                    "surface": "#fcf9f0",
+                    "on-tertiary-fixed-variant": "#5b421c",
+                    "inverse-surface": "#31312b",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffddb1",
+                    "secondary-fixed-dim": "#ffb59b",
+                    "tertiary": "#73572f",
+                    "primary-fixed-dim": "#b7cdb0",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#50634c",
+                    "outline": "#747870",
+                    "on-surface": "#1c1c17",
+                    "on-primary-container": "#f7fff0",
+                    "primary-container": "#667a61",
+                    "on-error": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#dddad1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex">
+<!-- SideNavBar (Execution from JSON) -->
+<aside class="hidden md:flex h-screen w-72 flex-col fixed left-0 top-0 bg-[#f6f3ea] dark:bg-stone-800 z-50">
+<div class="flex flex-col p-6 space-y-2 h-full">
+<div class="mb-10 px-4">
+<h1 class="text-xl font-bold text-[#4e6149]">The Sanctuary</h1>
+<p class="text-xs font-medium text-on-surface-variant/70 uppercase tracking-widest">Academic Portal</p>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Dashboard Active -->
+<a class="bg-[#4e6149] text-white rounded-xl shadow-sm flex items-center gap-3 p-3 transition-opacity active:opacity-80" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="text-[#444841] dark:text-[#c4c8be] hover:text-[#4e6149] hover:bg-[#f1eee5] dark:hover:bg-stone-700 rounded-xl transition-all flex items-center gap-3 p-3" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-medium text-sm">Classes</span>
+</a>
+<a class="text-[#444841] dark:text-[#c4c8be] hover:text-[#4e6149] hover:bg-[#f1eee5] dark:hover:bg-stone-700 rounded-xl transition-all flex items-center gap-3 p-3" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-medium text-sm">Student Profiles</span>
+</a>
+<a class="text-[#444841] dark:text-[#c4c8be] hover:text-[#4e6149] hover:bg-[#f1eee5] dark:hover:bg-stone-700 rounded-xl transition-all flex items-center gap-3 p-3" href="#">
+<span class="material-symbols-outlined">visibility</span>
+<span class="font-medium text-sm">Observations</span>
+</a>
+<a class="text-[#444841] dark:text-[#c4c8be] hover:text-[#4e6149] hover:bg-[#f1eee5] dark:hover:bg-stone-700 rounded-xl transition-all flex items-center gap-3 p-3" href="#">
+<span class="material-symbols-outlined">handyman</span>
+<span class="font-medium text-sm">Tools</span>
+</a>
+<a class="text-[#444841] dark:text-[#c4c8be] hover:text-[#4e6149] hover:bg-[#f1eee5] dark:hover:bg-stone-700 rounded-xl transition-all flex items-center gap-3 p-3" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="font-medium text-sm">Communication</span>
+</a>
+<a class="text-[#444841] dark:text-[#c4c8be] hover:text-[#4e6149] hover:bg-[#f1eee5] dark:hover:bg-stone-700 rounded-xl transition-all flex items-center gap-3 p-3" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-medium text-sm">Reports</span>
+</a>
+</nav>
+<div class="pt-6 border-t border-outline-variant/10 flex flex-col gap-1">
+<button class="bg-secondary text-on-primary py-3 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 mb-4 hover:opacity-90 transition-all">
+<span class="material-symbols-outlined">add</span>
+                    New Observation
+                </button>
+<a class="text-[#444841] dark:text-[#c4c8be] hover:text-[#4e6149] hover:bg-[#f1eee5] dark:hover:bg-stone-700 rounded-xl transition-all flex items-center gap-3 p-3" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium text-sm">Settings</span>
+</a>
+<a class="text-[#444841] dark:text-[#c4c8be] hover:text-[#4e6149] hover:bg-[#f1eee5] dark:hover:bg-stone-700 rounded-xl transition-all flex items-center gap-3 p-3" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-medium text-sm">Support</span>
+</a>
+</div>
+</div>
+</aside>
+<main class="flex-1 md:ml-72 flex flex-col min-h-screen">
+<!-- TopNavBar (Execution from JSON) -->
+<header class="w-full sticky top-0 z-40 bg-[#fcf9f0]/70 backdrop-blur-xl dark:bg-stone-900/70">
+<div class="flex justify-between items-center px-8 h-16 w-full max-w-[1440px] mx-auto">
+<div class="flex items-center gap-6">
+<span class="text-2xl font-bold text-[#4e6149] dark:text-[#d3e9cb]">Horizon</span>
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/50 text-lg">search</span>
+<input class="bg-surface-container-lowest border-none rounded-full pl-10 pr-4 py-1.5 text-sm w-64 focus:ring-2 focus:ring-primary-fixed" placeholder="Rechercher un élève ou un cours..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-[#444841] hover:bg-[#f1eee5] dark:hover:bg-stone-800 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-[#444841] hover:bg-[#f1eee5] dark:hover:bg-stone-800 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-fixed overflow-hidden">
+<img alt="Academic instructor profile" class="w-full h-full object-cover" data-alt="close-up portrait of a middle-aged academic instructor with a warm smile in a sunlit library environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAq4I8Jdgay9LiOaytymJ2E0TKDa5YFJECExqBxs-0y2tXw_qxiCiZ-kn8BsyJ4KgwibKrNyoh8_FHS7fW53svIIOggC43v8dVQnv7w0OLd9YwLjLFqpA5a1C9c8MZofv0IVQdUJzxTbnAJEesSIFqcDmCPhUsuMAbrpOgHsPymFUAXZxUvt1fW3kv532aZSE3repstrPJ7bgeOxeinIg5AS9G90Sb6pR_2MOIt8zMZ58zKltIss_lD8hTD3-JOLQZlNMWZJvUtA"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content: The Canvas -->
+<div class="p-8 max-w-[1440px] mx-auto w-full space-y-8">
+<!-- Hero Header Section: Editorial Spacing -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+<div class="lg:col-span-8">
+<span class="text-secondary font-semibold uppercase tracking-widest text-xs mb-2 block">Bonjour, Dr. Aris</span>
+<h2 class="text-4xl md:text-5xl font-bold text-primary tracking-tight leading-tight">
+                        Votre Sanctuaire d'Apprentissage <br/>
+<span class="text-on-surface-variant font-light">est prêt pour aujourd'hui.</span>
+</h2>
+</div>
+<div class="lg:col-span-4 flex justify-start lg:justify-end">
+<div class="bg-surface-container-high p-4 rounded-2xl flex items-center gap-4">
+<div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant">Session suivante</p>
+<p class="font-bold text-on-surface">Psychologie Cognitive - 14:30</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Dashboard -->
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 auto-rows-[180px]">
+<!-- Distribution des Intelligences (Large Card) -->
+<div class="md:col-span-2 lg:col-span-2 row-span-2 bg-surface-container-lowest rounded-2xl p-6 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-lg font-bold text-primary">Distribution des Intelligences</h3>
+<span class="material-symbols-outlined text-outline">more_horiz</span>
+</div>
+<p class="text-sm text-on-surface-variant mb-6 leading-relaxed">Aperçu holistique des forces cognitives de la classe actuelle.</p>
+<!-- Organic Progress Bars (Hand-drawn feel) -->
+<div class="space-y-4">
+<div class="space-y-1">
+<div class="flex justify-between text-xs font-medium">
+<span>Logico-Mathématique</span>
+<span>84%</span>
+</div>
+<div class="h-2 w-full bg-primary-fixed rounded-full">
+<div class="h-2 bg-primary rounded-full" style="width: 84%"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-xs font-medium">
+<span>Linguistique-Verbale</span>
+<span>72%</span>
+</div>
+<div class="h-2 w-full bg-primary-fixed rounded-full">
+<div class="h-2 bg-primary rounded-full" style="width: 72%"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-xs font-medium">
+<span>Spatiale-Visuelle</span>
+<span>65%</span>
+</div>
+<div class="h-2 w-full bg-primary-fixed rounded-full">
+<div class="h-2 bg-primary rounded-full" style="width: 65%"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-xs font-medium">
+<span>Interpersonnelle</span>
+<span>91%</span>
+</div>
+<div class="h-2 w-full bg-primary-fixed rounded-full">
+<div class="h-2 bg-primary rounded-full" style="width: 91%"></div>
+</div>
+</div>
+</div>
+</div>
+<button class="text-primary text-sm font-semibold flex items-center gap-2 hover:translate-x-1 transition-transform mt-4">
+                        Voir l'analyse détaillée <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Progression des Tests (Medium Card) -->
+<div class="md:col-span-1 lg:col-span-2 row-span-1 bg-primary text-white rounded-2xl p-6 relative overflow-hidden flex flex-col justify-center">
+<div class="relative z-10">
+<h3 class="text-lg font-bold mb-1">Tests Complétés</h3>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-extrabold tracking-tight">18/24</span>
+<span class="text-primary-fixed text-sm">élèves évalués</span>
+</div>
+</div>
+<!-- Aesthetic abstract shape -->
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+</div>
+<!-- Quick Tasks (Small Vertical) -->
+<div class="row-span-2 bg-surface-container rounded-2xl p-6">
+<h3 class="text-lg font-bold text-primary mb-4">Tâches</h3>
+<div class="space-y-4">
+<div class="flex items-start gap-3 group">
+<div class="w-5 h-5 rounded border border-primary group-hover:bg-primary transition-colors flex-shrink-0 mt-0.5"></div>
+<p class="text-sm text-on-surface-variant">Corriger essais "Éthique 101"</p>
+</div>
+<div class="flex items-start gap-3 group">
+<div class="w-5 h-5 rounded border border-primary group-hover:bg-primary transition-colors flex-shrink-0 mt-0.5"></div>
+<p class="text-sm text-on-surface-variant">Préparer matériel Labo</p>
+</div>
+<div class="flex items-start gap-3 group">
+<div class="w-5 h-5 rounded bg-primary transition-colors flex-shrink-0 mt-0.5 flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-white">check</span>
+</div>
+<p class="text-sm text-on-surface-variant/50 line-through">Mise à jour portails</p>
+</div>
+</div>
+<button class="mt-8 w-full py-2 rounded-xl bg-surface-container-lowest text-on-surface text-xs font-bold hover:bg-white transition-colors">
+                        AJOUTER UNE TÂCHE
+                    </button>
+</div>
+<!-- Featured Student Profile (Medium Asymmetric) -->
+<div class="md:col-span-2 lg:col-span-1 row-span-1 bg-tertiary-fixed text-on-tertiary-fixed rounded-2xl p-6 flex items-center gap-4 relative overflow-hidden">
+<div class="w-16 h-16 rounded-full border-2 border-white/30 overflow-hidden flex-shrink-0">
+<img alt="Student Profile" class="w-full h-full object-cover" data-alt="close-up of a smiling young woman with glasses in a campus setting, looking intelligent and engaged" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUqOeqFb183LyMzYdujrY9XDQMSvSe6tqPtYh6bX5Zfb62PsgiML-xmYz7fXXNPGJRM96qjw85DWY0A-nOPf1yhY9o82kHuf14NIgjjcZdNSgGRJDGBDUCBfuLTazuCSK_3VxiVIvrlFrVqpVJMbcjleKA7dS2UcqkqqFoz96q66eEmDmp_ad2aZh29xYhRerG0hSOEIyYsFO22tMiyRGEF9pA-avykje6aGaLj8EkYDDZGnkjexIEOmUZNK5CJJQoC-iVio1h8w"/>
+</div>
+<div>
+<p class="text-[10px] font-bold uppercase tracking-widest opacity-60">Focus de la semaine</p>
+<h4 class="font-bold text-lg">Léa Dubois</h4>
+<p class="text-xs font-medium">Progression: +12%</p>
+</div>
+</div>
+</div>
+<!-- Detailed Student List Section: No-Line Rule -->
+<section class="space-y-6">
+<div class="flex justify-between items-end">
+<h3 class="text-2xl font-bold text-primary">Élèves en Vedette</h3>
+<button class="text-secondary font-bold text-sm hover:underline">Voir tous les profils</button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+<!-- Student Row 1 -->
+<div class="group bg-surface-container-low hover:bg-surface-container-high p-4 rounded-2xl flex items-center justify-between transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img alt="Student" class="w-full h-full object-cover" data-alt="headshot of a focused young man with dark hair in a casual sweater against a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkQ_eORuFnhoFZUoPr75egSrHUG5z2NpsM53N8c4NNunJlvf3sW_ZOBbcFUh1zdon9U9Oex2rSpOECQTejUSJhnWGHLK5qa_4QAz3Ux6vsgnDc3Qh2R-0s-9wFkpXoLHoyecA3Xe7zcCWSbsgqSAjmTn98-FzUB6111BcGHHCJn9Dd1ZrbTi-UaOagNqREdOhUk9kDvQqvy4oZvRtofh-jwc_aCYe8yRMtKYy9IIk8HQ0ollFra7GEvUHq4mh_1J71Ve4J5TM_Rw"/>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Thomas Martin</h4>
+<p class="text-xs text-on-surface-variant">Dernière activité: Il y a 2h</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden sm:block text-right">
+<p class="text-xs font-bold text-tertiary uppercase">Maths</p>
+<p class="text-sm font-bold">18.5/20</p>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Student Row 2 -->
+<div class="group bg-surface-container-low hover:bg-surface-container-high p-4 rounded-2xl flex items-center justify-between transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img alt="Student" class="w-full h-full object-cover" data-alt="portrait of a thoughtful young man with curly hair and a gentle expression in soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp_sOsulo68snZanZtR4W90FCinzjVRkbdDWBYOsZrgSZShznZANHzkscgjU-qUNOX2b2qsHacaDRgkRtJ0TqtaKlgeM162ZGa4qSpo1LgF7zr-MurSijTfgHiUVP5HoGW6fQcYJ-vM3nLWDvu_qAOVbUHNiXcXnjKVoVYNl4Go_F0-fVb4aLVYRyjM-TFaUqIxEnV7p0zb1NR_ZfwqatUtCV_FAJce-9VPVYIeR3h23jkBXNFshj1CWH2rKu5qJb3F0elgJt9Ig"/>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Marc Dupont</h4>
+<p class="text-xs text-on-surface-variant">Dernière activité: Hier</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden sm:block text-right">
+<p class="text-xs font-bold text-tertiary uppercase">Bio</p>
+<p class="text-sm font-bold">14.2/20</p>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Inspirational Quote Section (Academic Journal Aesthetic) -->
+<section class="py-12 border-t border-outline-variant/10">
+<div class="max-w-2xl">
+<p class="text-2xl font-light text-on-surface-variant italic leading-relaxed mb-4">
+                        "L'objectif de l'éducation n'est pas d'augmenter la quantité de connaissances, mais de créer des possibilités pour un enfant d'inventer et de découvrir."
+                    </p>
+<p class="text-secondary font-bold tracking-widest text-xs uppercase">— Jean Piaget</p>
+</div>
+</section>
+</div>
+<!-- Floating Action Button (Execution from Logic) -->
+<button class="fixed bottom-8 right-8 w-16 h-16 rounded-full bg-primary shadow-2xl flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-transform z-50">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</main>
+<!-- Bottom Nav for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-[#fcf9f0]/90 backdrop-blur-md flex justify-around items-center px-4 z-50 border-t border-outline-variant/20">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold">Portal</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">school</span>
+<span class="text-[10px] font-bold">Classes</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">chat</span>
+<span class="text-[10px] font-bold">Chat</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="text-[10px] font-bold">Moi</span>
+</button>
+</nav>
+</body></html>
