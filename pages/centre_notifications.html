@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f7f9fb",
+                    "secondary-fixed": "#ffdbca",
+                    "on-tertiary-container": "#150001",
+                    "on-primary-fixed-variant": "#004395",
+                    "secondary": "#9d4300",
+                    "surface-container": "#eceef0",
+                    "primary": "#005ac2",
+                    "on-secondary-fixed-variant": "#783200",
+                    "on-primary": "#ffffff",
+                    "outline": "#727785",
+                    "background": "#f7f9fb",
+                    "surface-dim": "#d8dadc",
+                    "surface-variant": "#e0e3e5",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#c1c6d6",
+                    "on-secondary-container": "#5c2400",
+                    "on-surface-variant": "#414754",
+                    "surface": "#f7f9fb",
+                    "primary-fixed": "#d8e2ff",
+                    "inverse-surface": "#2d3133",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#410004",
+                    "tertiary-container": "#dd3739",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#ffb690",
+                    "secondary-container": "#fd761a",
+                    "surface-container-high": "#e6e8ea",
+                    "primary-fixed-dim": "#adc6ff",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-primary-container": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed": "#ffdad7",
+                    "on-tertiary-fixed-variant": "#930013",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#adc6ff",
+                    "inverse-on-surface": "#eff1f3",
+                    "tertiary-fixed-dim": "#ffb3ad",
+                    "error": "#ba1a1a",
+                    "primary-container": "#2573e6",
+                    "surface-tint": "#005ac2",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "on-secondary-fixed": "#341100",
+                    "tertiary": "#b91a24",
+                    "on-surface": "#191c1e",
+                    "on-primary-fixed": "#001a42",
+                    "on-background": "#191c1e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-50 dark:bg-slate-900 shadow-sm flex justify-between items-center px-6 py-3 w-full">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-bold text-blue-700 dark:text-blue-400 tracking-tight font-['Plus_Jakarta_Sans']">Horizon</span>
+<div class="hidden md:flex items-center gap-6">
+<nav class="flex gap-4">
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors px-3 py-1 rounded-md text-sm font-medium" href="#">Dashboard</a>
+<a class="text-blue-700 dark:text-blue-400 border-b-2 border-blue-700 px-3 py-1 text-sm font-['Plus_Jakarta_Sans'] font-semibold" href="#">Inbox</a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors px-3 py-1 rounded-md text-sm font-medium" href="#">Observations</a>
+</nav>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-slate-600 hover:bg-slate-200/50 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-600 hover:bg-slate-200/50 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden ml-2 border border-outline-variant/20">
+<img alt="User profile" data-alt="Close-up portrait of a professional educator smiling warmly in a bright, modern office setting with soft sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjT7ua5I9Kdn3HgbBnxLZel4gfXDSnMoHxnjDPZK8vapTO_KPab9S4viMAZyknd-T-76MwpoF5WmGHaxFScv62sntf_3fUz5WpG3Dqa-3XCFAmO1foqsJGQMDhfHPmlQNAW7opqrgbUv16EN1SSmXkBA4_JJ9OMwtgCdwj8rWRlT4DuRV3v3tUT1QL-Fdl4VzHCMQQhJ0B6mQeZ6HRCI4vI9cp1baN9aKxIw6kIIyEaN25ntqjL-PkazvrB-WKQY0fmDD9Xk78Tg"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-50 dark:bg-slate-900 flex flex-col h-full p-4 border-r border-slate-200/50 dark:border-slate-800/50 z-40 pt-20">
+<div class="mb-8 px-2">
+<h2 class="text-xl font-black text-blue-700 dark:text-blue-400 font-['Inter']">Horizon</h2>
+<p class="text-xs text-on-surface-variant/70">Pedagogical Workspace</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 ease-in-out font-['Inter'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span>Observations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 ease-in-out font-['Inter'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+<span>Resources</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-bold rounded-lg transition-all duration-200 ease-in-out font-['Inter'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span>Inbox</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 ease-in-out font-['Inter'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+<span>FAQ</span>
+</a>
+</nav>
+<button class="mt-auto bg-primary text-on-primary py-2.5 px-4 rounded-xl font-semibold text-sm shadow-sm hover:bg-primary-container transition-all active:scale-95 duration-200 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+            Create Observation
+        </button>
+</aside>
+<!-- Main Content: Split View Inbox -->
+<main class="pl-64 pt-16 h-screen overflow-hidden flex flex-col">
+<!-- Filter Header -->
+<div class="h-16 px-8 flex items-center justify-between bg-surface-container-low/50 backdrop-blur-md">
+<div class="flex gap-2 p-1 bg-surface-container-high rounded-full">
+<button class="px-6 py-1.5 rounded-full text-sm font-semibold bg-surface-container-lowest text-primary shadow-sm">Tout</button>
+<button class="px-6 py-1.5 rounded-full text-sm font-medium text-on-surface-variant hover:bg-surface-container-lowest/50 transition-colors">Messages</button>
+<button class="px-6 py-1.5 rounded-full text-sm font-medium text-on-surface-variant hover:bg-surface-container-lowest/50 transition-colors">Alertes</button>
+</div>
+<div class="flex gap-3">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+<div class="flex-1 flex overflow-hidden">
+<!-- Left Pane: Thread List -->
+<section class="w-[400px] border-r border-outline-variant/10 overflow-y-auto bg-surface-container-low">
+<div class="p-4 space-y-2">
+<!-- Notification Item 1 (Selected) -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm border-l-4 border-primary">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] uppercase tracking-wider font-bold text-primary px-2 py-0.5 bg-primary-fixed rounded">Alerte</span>
+<span class="text-[11px] text-on-surface-variant">Il y a 10 min</span>
+</div>
+<h3 class="font-bold text-on-surface text-base mb-1">Test complété</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2 leading-relaxed">Les résultats pour l'évaluation de géométrie de la classe 4B sont maintenant disponibles...</p>
+</div>
+<!-- Notification Item 2 -->
+<div class="p-4 rounded-2xl hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] uppercase tracking-wider font-bold text-secondary px-2 py-0.5 bg-secondary-fixed rounded">Message</span>
+<span class="text-[11px] text-on-surface-variant">9:45 AM</span>
+</div>
+<div class="flex gap-3 items-center mb-1">
+<div class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center text-[10px] font-bold text-blue-700">DL</div>
+<h3 class="font-semibold text-on-surface text-base">Dr. Lefebvre</h3>
+</div>
+<p class="text-sm text-on-surface-variant line-clamp-2 leading-relaxed">Je souhaitais faire un point sur l'intégration de Lucas dans les activités de groupe...</p>
+</div>
+<!-- Notification Item 3 -->
+<div class="p-4 rounded-2xl hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] uppercase tracking-wider font-bold text-tertiary px-2 py-0.5 bg-tertiary-fixed rounded">Rappel</span>
+<span class="text-[11px] text-on-surface-variant">Hier</span>
+</div>
+<h3 class="font-semibold text-on-surface text-base mb-1">Rappel de conseil de classe</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2 leading-relaxed">N'oubliez pas d'imprimer les rapports de synthèse pour la réunion de ce soir à 17h00.</p>
+</div>
+<!-- Notification Item 4 -->
+<div class="p-4 rounded-2xl hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] uppercase tracking-wider font-bold text-on-surface-variant px-2 py-0.5 bg-surface-container-high rounded">Archives</span>
+<span class="text-[11px] text-on-surface-variant">2 oct.</span>
+</div>
+<h3 class="font-semibold text-on-surface text-base mb-1">Mise à jour système</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2 leading-relaxed">Horizon a été mis à jour vers la version 2.4 avec de nouvelles fonctionnalités de suivi.</p>
+</div>
+</div>
+</section>
+<!-- Right Pane: Detail View -->
+<section class="flex-1 bg-surface-bright overflow-y-auto relative">
+<!-- Detail Header -->
+<div class="sticky top-0 z-10 bg-surface-bright/90 backdrop-blur-xl px-10 py-8 border-b border-outline-variant/10">
+<div class="flex justify-between items-start mb-6">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-primary-fixed text-on-primary-fixed-variant px-3 py-1 rounded-full text-[11px] font-bold">ALERTE SYSTÈME</span>
+<span class="text-on-surface-variant text-sm">Posté à 10:15 par Horizon Bot</span>
+</div>
+<h1 class="text-4xl font-extrabold text-on-surface leading-tight tracking-tight max-w-2xl">Test complété : Géométrie descriptive 4B</h1>
+</div>
+<div class="flex gap-2">
+<button class="p-2.5 rounded-xl border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined" data-icon="archive">archive</span>
+</button>
+<button class="p-2.5 rounded-xl border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Content Canvas -->
+<div class="px-10 py-12 max-w-4xl mx-auto space-y-12">
+<div class="grid grid-cols-3 gap-6">
+<!-- Bento-style metrics -->
+<div class="bg-surface-container-lowest p-6 rounded-3xl shadow-sm border border-outline-variant/5">
+<span class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-4 block">Moyenne Classe</span>
+<div class="text-5xl font-black text-primary">14.2</div>
+<div class="text-xs text-secondary mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="trending_up">trending_up</span>
+                                +1.2 par rapport au dernier test
+                            </div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-3xl shadow-sm border border-outline-variant/5">
+<span class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-4 block">Participation</span>
+<div class="text-5xl font-black text-on-surface">98%</div>
+<div class="text-xs text-on-surface-variant mt-2">29/30 élèves</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-3xl shadow-sm border border-outline-variant/5">
+<span class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-4 block">Point Critique</span>
+<div class="text-2xl font-bold text-tertiary">Projection 3D</div>
+<div class="text-xs text-on-surface-variant mt-2">Zone à retravailler</div>
+</div>
+</div>
+<div class="prose prose-slate max-w-none">
+<h2 class="text-2xl font-bold text-on-surface mb-6">Analyse de la performance</h2>
+<p class="text-lg text-on-surface-variant leading-relaxed mb-8">
+                            Félicitations, la classe a montré une compréhension solide des concepts fondamentaux de la perspective. Cependant, l'analyse automatique indique une faiblesse récurrente sur les exercices de rotation complexe.
+                        </p>
+<div class="bg-surface-container-low p-8 rounded-[2rem] relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="text-xl font-bold text-on-surface mb-2">Recommandation pédagogique</h3>
+<p class="text-on-surface-variant">Prévoyez une session de remédiation de 20 minutes focalisée sur les projections orthogonales avant de passer au chapitre suivant.</p>
+<button class="mt-6 bg-surface-container-lowest text-primary font-bold px-6 py-3 rounded-2xl shadow-sm hover:shadow-md transition-all">Générer exercices de soutien</button>
+</div>
+<!-- Aesthetic Gradient Texture -->
+<div class="absolute -right-20 -bottom-20 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+</div>
+</div>
+<!-- Message Reply Section -->
+<div class="border-t border-outline-variant/10 pt-10 pb-20">
+<h3 class="text-sm font-bold text-on-surface-variant uppercase tracking-widest mb-6">Répondre à l'alerte</h3>
+<div class="bg-surface-container-lowest border border-outline-variant/20 rounded-2xl p-2 focus-within:ring-2 ring-primary/20 transition-all">
+<textarea class="w-full border-none focus:ring-0 text-on-surface bg-transparent p-4 min-h-[120px] resize-none" placeholder="Écrire une note ou une consigne pour cette classe..." spellcheck="false"></textarea>
+<div class="flex justify-between items-center p-2">
+<div class="flex gap-1">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="attachment">attachment</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="format_bold">format_bold</span>
+</button>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-2 rounded-xl text-on-surface-variant font-semibold hover:bg-surface-container-high transition-colors">Marquer comme lu</button>
+<button class="px-8 py-2 rounded-xl bg-primary text-on-primary font-bold shadow-sm hover:bg-primary-container transition-all">Envoyer</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Signature Action Banner (Floating Contextual FAB) -->
+<div class="fixed bottom-8 right-8 z-50">
+<div class="flex flex-col gap-4 items-end">
+<!-- Signature Action Banner - Using Gradient Texture -->
+<div class="bg-gradient-to-br from-primary to-primary-container p-6 rounded-3xl shadow-2xl flex items-center gap-6 text-on-primary">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-primary-fixed/80 uppercase tracking-widest">Action Rapide</span>
+<span class="text-sm font-medium">Archiver toutes les alertes lues ?</span>
+</div>
+<button class="bg-surface-container-lowest text-primary px-6 py-2 rounded-xl font-bold text-sm hover:scale-105 active:scale-95 transition-all">Archiver</button>
+</div>
+<!-- Main FAB -->
+<button class="w-16 h-16 bg-secondary text-on-secondary rounded-2xl shadow-xl flex items-center justify-center hover:bg-secondary-container hover:shadow-2xl transition-all active:scale-90">
+<span class="material-symbols-outlined text-[32px]" data-icon="edit">edit</span>
+</button>
+</div>
+</div>
+</body></html>
